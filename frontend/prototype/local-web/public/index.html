@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Jarvis · Command Center</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/lucide.js" defer></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<main id="jarvis-design">
+  <div class="jr-app" aria-label="Jarvis Command Center">
+    <header class="jr-top">
+      <div class="jr-brand"><span class="jr-logo"><i data-lucide="atom" aria-hidden="true"></i></span><span>JARVIS<small>Personal assistant</small></span></div>
+      <span class="jr-demo"><span></span>Local session</span>
+    </header>
+    <div class="jr-layout">
+      <section class="jr-stage" aria-label="Voice and text commands">
+        <div class="jr-visual" aria-hidden="true">
+          <canvas width="720" height="540"></canvas>
+          <div class="jr-wave"></div>
+        </div>
+        <div class="jr-command">
+          <div class="jr-greeting">
+            <span class="jr-state" role="status"><b></b><span>Standing by</span></span>
+            <h1>At your command.</h1>
+            <p>Type a command or try a shortcut.</p>
+          </div>
+          <div class="jr-response" aria-live="polite" hidden>
+            <div class="jr-answer-label"><i data-lucide="sparkles" aria-hidden="true"></i> Jarvis</div>
+            <p></p>
+          </div>
+          <div class="jr-timer" hidden><i data-lucide="timer" aria-hidden="true"></i> Focus timer <strong role="timer"></strong></div>
+          <form class="jr-form">
+            <input type="text" aria-label="Command" placeholder="Type a command…" autocomplete="off" maxlength="160">
+            <button type="submit" class="jr-send" aria-label="Send command"><i data-lucide="arrow-up" aria-hidden="true"></i></button>
+          </form>
+          <div class="jr-quick" aria-label="Command shortcuts">
+            <button type="button" data-command="Open VS Code"><i data-lucide="terminal" aria-hidden="true"></i> Open VS Code</button>
+            <button type="button" data-command="Set a 5-minute timer"><i data-lucide="timer" aria-hidden="true"></i> 5-min timer</button>
+          </div>
+        </div>
+      </section>
+      <aside class="jr-activity" aria-label="Recent activity">
+        <div class="jr-activity-header"><i data-lucide="activity" aria-hidden="true"></i><h3>Activity</h3></div>
+        <p class="jr-empty">Your commands will appear here.</p>
+        <ol class="jr-log" aria-label="Latest commands"></ol>
+        <div class="jr-audio"><i data-lucide="mic-off" aria-hidden="true"></i><span>Text commands active</span></div>
+      </aside>
+    </div>
+  </div>
+  <div class="viz-row jr-colors" role="group" aria-label="Preview colors">
+    <label class="form-label jr-color">
+      <span>Background <output class="text-small tabular-nums" data-value="background">#151515</output></span>
+      <input class="form-control form-control-color" type="color" value="#151515" data-setting="background" aria-label="Background color">
+    </label>
+    <label class="form-label jr-color">
+      <span>Orb <output class="text-small tabular-nums" data-value="orb">#dedede</output></span>
+      <input class="form-control form-control-color" type="color" value="#dedede" data-setting="orb" aria-label="Orb color">
+    </label>
+    <label class="form-label jr-color">
+      <span>Accent <output class="text-small tabular-nums" data-value="accent">#c9ff45</output></span>
+      <input class="form-control form-control-color" type="color" value="#c9ff45" data-setting="accent" aria-label="Accent color">
+    </label>
+  </div>
+</main>
+</body>
+</html>
