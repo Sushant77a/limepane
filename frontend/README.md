@@ -1,0 +1,54 @@
+# Jarvis
+
+Jarvis is a local desktop assistant built with Electron, React, TypeScript, and Vite. This first milestone is the Command Center UI. The sample actions run as simulations in React.
+
+## Run it
+
+Use Node.js 22.12 or later.
+
+```sh
+npm ci
+npm run dev
+```
+
+Run `npm run typecheck` to check TypeScript. Use `npm run build` and then `npm start` to open the built app.
+
+Jarvis opens full screen. Press `Esc` to return to a window or `F11` to toggle full screen. Click the live orb to try the listening demo.
+
+Open **PC status** or **Media controls** in the Activity panel for live Linux desktop tools. PC status shows CPU, memory, home filesystem space, and battery when available. Media controls use WirePlumber (`wpctl`) for the default output and the session bus (`busctl`) for playback in apps that expose MPRIS.
+
+Use **Find files** to search visible file and folder names in your home directory or a folder you choose. Open a result, show it in the file manager, or pin it. **Pinned actions** are saved in the Jarvis app profile. Pin a file, folder, installed app, or the existing focus-mode preview.
+
+**Screenshot to text** can capture a screen region with KDE Spectacle or read an image from the clipboard or a PNG or JPEG file. The Linux bundle includes the English OCR model and reads images locally. Edit or copy the extracted text in the dialog.
+
+Open **To-do list** under Activity to plan tasks by weekday and due date. New tasks default to today. Choose another date or leave the task undated, and filter the list by open or completed tasks. Jarvis saves the list in the local app profile.
+
+Open **Terminal workspace** under Activity to launch a separate maximized window. The left sidebar organizes shell sessions in named groups. Create a group and pick its start folder, then select it before opening a terminal. Group names and folders are saved in the local app profile. Changing a group's folder applies to new shells. You can show shells from different groups in the two split panes. Use `Ctrl+Shift+T` to open a terminal, `Ctrl+Shift+W` to close the active terminal, and `Ctrl+Shift+C` or `Ctrl+Shift+V` to copy or paste. Closing the terminal window keeps its sessions running until you quit Jarvis.
+
+Use the arrow beside a group to expand or collapse its shell list. The sidebar follows titles published by running terminal apps and uses a numbered shell label when a title is absent or cleared. In Codex, use `/rename` to name the chat and `/title` to include the thread name in the terminal title. In Claude Code, use `claude --name "Fix login"` to set a session name.
+
+## Package for Linux
+
+Run `npm run package:linux` on Linux to build a launchable bundle under `release/`. Open the `jarvis` executable inside `Jarvis-linux-<architecture>`. Keep the files in that directory together when moving the app.
+
+## Source layout
+
+```text
+src/
+  main/                                Electron window and app lifecycle
+  preload/                             Bridge for window and desktop controls
+  renderer/
+    index.html                         Renderer document
+    src/
+      main.tsx                         React entry point
+      app/                             App root
+      features/
+        command-center/                Command Center screen, orb, and sample commands
+        desktop/                       PC status and media controls
+        terminal/                      Dedicated terminal window, shell sidebar, and split panes
+        workspace/                     File finder, pinned actions, screenshot OCR, and to-do list
+      styles/                          Shared base styles
+prototype/local-web/                   Earlier browser-first draft
+```
+
+Keep desktop access in the Electron main process. Put each React feature's components, styles, and state alongside its screen. The prototype has its own package manifest if you need to open it separately.

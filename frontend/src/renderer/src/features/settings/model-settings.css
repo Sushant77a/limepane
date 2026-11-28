@@ -1,0 +1,105 @@
+.jr-app .jr-settings-trigger {
+  -webkit-app-region: no-drag;
+  min-height: 34px;
+  color: var(--muted);
+  background: transparent;
+  border-color: transparent;
+}
+
+.jr-app .jr-settings-trigger:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--orb) 10%, transparent);
+  border-color: transparent;
+}
+
+.jr-model-options {
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.jr-model-options legend {
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.jr-model-option {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 10px 14px;
+  background: #15151566;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.jr-model-option:hover {
+  border-color: var(--glass-edge);
+}
+
+.jr-model-option:has(input:checked) {
+  background: color-mix(in srgb, var(--accent) 7%, var(--panel));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.jr-model-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--orb-text);
+  background: var(--input);
+  border-radius: 7px;
+}
+
+.jr-model-option:has(input:checked) .jr-model-icon {
+  color: var(--accent);
+}
+
+.jr-model-copy strong,
+.jr-model-copy small {
+  display: block;
+}
+
+.jr-model-copy strong {
+  font-size: 15px;
+}
+
+.jr-model-copy small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.jr-model-option input,
+.jr-model-simulate input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.jr-model-failover {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.jr-model-simulate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+@media (max-width: 520px) {
+  .jr-settings-trigger span,
+  .jr-top-actions .jr-demo {
+    display: none;
+  }
+}

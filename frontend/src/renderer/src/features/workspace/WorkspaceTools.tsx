@@ -1,0 +1,61 @@
+import { useEffect, useState } from 'react'
+import { SquareTerminal } from 'lucide-react'
+import type { Pin } from '../../../../shared/workspaceTools'
+import { FileFinder } from './FileFinder'
+import { PinnedActions } from './PinnedActions'
+import { ScreenshotText } from './ScreenshotText'
+import { TodoList } from './TodoList'
+import './workspace.css'
+
+export function WorkspaceTools({ onFocusMode }: { onFocusMode: () => void }) {
+  const [pins, setPins] = useState<Pin[]>([])
+  const [loadFailed, setLoadFailed] = useState(false)
+  const [terminalFailed, setTerminalFailed] = useState(false)
+  const workspace = window.jarvisWorkspace
+
+  useEffect(() => {
+    if (!workspace) return
+    let cancelled = false
+    void workspace.listPins().then((stored) => {
+      if (!cancelled) setPins(stored)
+    }).catch(() => {
+      if (!cancelled) setLoadFailed(true)
+    })
+    return () => { cancelled = true }
+  }, [workspace])
+
+  function updatePins(next: Pin[]) {
+    setPins(next)
+    setLoadFailed(false)
+  }
+
+  async function openTerminal() {
+    const terminal = window.jarvisTerminal
+    if (!terminal) {
+      setTerminalFailed(true)
+      return
+    }
+    try {
+      await terminal.openWindow()
+      setTerminalFailed(false)
+    } catch {
+      setTerminalFailed(true)
+    }
+  }
+
+  return (
+    <>
+      <div className="jr-desktop-tools jr-workspace-tools" role="group" aria-label="Workspace tools">
+        <FileFinder onPinsChange={updatePins} />
+        <ScreenshotText />
+        <TodoList />
+        <button type="button" onClick={() => void openTerminal()}>
+          <SquareTerminal aria-hidden="true" /> Terminal workspace
+        </button>
+        {terminalFailed && <p className="jr-workspace-note" role="status">Couldn’t open the terminal window.</p>}
+      </div>
+      <PinnedActions pins={pins} onChange={updatePins} onFocusMode={onFocusMode} />
+      {loadFailed && <p className="jr-workspace-note" role="status">Couldn’t load saved pins.</p>}
+    </>
+  )
+}

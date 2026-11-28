@@ -1,0 +1,136 @@
+.jr-weather-clock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-inline-start: auto;
+}
+
+.jr-local-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--orb-text);
+  white-space: nowrap;
+  font: 500 13px/1 var(--mono);
+}
+
+.jr-app :is(.jr-local-time, .jr-weather-trigger) svg {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+}
+
+.jr-app .jr-weather-trigger {
+  -webkit-app-region: no-drag;
+  min-width: 0;
+  min-height: 34px;
+  color: var(--muted);
+  background: transparent;
+  border-color: transparent;
+  font-size: 13px;
+}
+
+.jr-app .jr-weather-trigger:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--orb) 10%, transparent);
+  border-color: transparent;
+}
+
+.jr-weather-trigger strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.jr-weather-city {
+  max-width: 132px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jr-weather-reading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--orb) 6%, transparent);
+  border-radius: 9px;
+}
+
+.jr-weather-reading p,
+.jr-weather-message {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.jr-weather-search {
+  margin-top: 18px;
+}
+
+.jr-weather-search label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.jr-weather-search div {
+  display: flex;
+  gap: 8px;
+}
+
+.jr-weather-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+.jr-app .jr-weather-search button {
+  min-height: 40px;
+  padding-inline: 14px;
+}
+
+.jr-app .jr-weather-message,
+.jr-weather-results {
+  margin: 12px 0 0;
+}
+
+.jr-weather-results {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.jr-app .jr-weather-results button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  text-align: start;
+}
+
+.jr-weather-results small {
+  color: var(--muted);
+}
+
+.jr-weather-dialog a {
+  color: var(--accent-text);
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .jr-weather-clock {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: end;
+  }
+}

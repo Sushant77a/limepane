@@ -1,0 +1,214 @@
+.jr-app .jr-dialog.jr-media-dialog {
+  width: min(546px, calc(100vw - 32px));
+  padding: clamp(16px, 4vw, 26px);
+}
+
+.jr-media-content {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.jr-media-content p,
+.jr-media-volume label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.jr-media-player,
+.jr-media-output {
+  min-width: 0;
+  padding: clamp(13px, 3vw, 20px);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--line));
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+}
+
+.jr-media-player {
+  background:
+    radial-gradient(ellipse at 16% 30%, #a17cc92e, transparent 70%),
+    linear-gradient(145deg, #ffffff09, #16141be0);
+}
+
+.jr-media-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 3vw, 22px);
+}
+
+.jr-media-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: clamp(68px, 13vw, 112px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 9px 22px #0c0a14aa, inset 0 0 0 1px #ffeeff29;
+}
+
+.jr-media-record {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid #ffe1f13f;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle, #43334e 0 22%, #cc8cb975 23% 24%, transparent 25%),
+    conic-gradient(from 20deg, #1d172329, #e4a2ce88 16%, #392d4a33 28%, transparent 50%, #9584c885 70%, #1d172329 90%),
+    repeating-radial-gradient(#2a2532 0 2px, #453748 3px, #2a2532 4px 6px);
+  animation: jr-media-rotation 12s linear infinite paused;
+}
+
+.jr-media-dialog[open] [data-playback="Playing"] .jr-media-record {
+  animation-play-state: running;
+}
+
+@keyframes jr-media-rotation {
+  to { transform: rotate(1turn); }
+}
+
+.jr-app .jr-media-art svg {
+  width: clamp(14px, 3vw, 23px);
+  height: auto;
+  color: var(--accent-text);
+}
+
+.jr-media-track {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.jr-media-track h3 {
+  margin: 3px 0;
+  font-size: clamp(16px, 3.8vw, 24px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.jr-media-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.jr-media-state > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+[data-playback="Playing"] .jr-media-state {
+  color: var(--accent-text);
+}
+
+.jr-media-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(9px, 2vw, 14px);
+  margin-top: 18px;
+}
+
+.jr-app .jr-media-buttons button {
+  width: 43px;
+  min-height: 43px;
+  padding: 0;
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
+  border-radius: 50%;
+  background: #ffffff09;
+}
+
+.jr-app :is(.jr-media-buttons, .jr-media-volume) button:hover:not(:disabled) {
+  border-color: var(--accent-text);
+}
+
+.jr-app .jr-media-buttons .jr-media-play {
+  width: 54px;
+  min-height: 54px;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.jr-app .jr-media-play svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.jr-app :is(.jr-media-buttons, .jr-media-volume) button:disabled {
+  cursor: default;
+}
+
+.jr-media-output {
+  background: #ffffff06;
+}
+
+.jr-media-volume {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.jr-media-volume label {
+  display: grid;
+  gap: 6px;
+}
+
+.jr-media-volume label span {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.jr-media-volume strong {
+  color: var(--ink);
+  font: 500 13px/1.35 var(--mono);
+}
+
+.jr-media-volume input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.jr-app .jr-media-volume button {
+  width: 39px;
+  padding: 0;
+  background: #ffffff09;
+}
+
+.jr-app .jr-media-volume button[aria-pressed="true"] {
+  color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent) 37%, var(--line));
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .jr-app :is(.jr-media-buttons, .jr-media-volume) button:not(:disabled) svg,
+  .jr-app .jr-media-play:not(:disabled) {
+    transition: transform 150ms ease-out;
+  }
+
+  .jr-app :is(.jr-media-buttons, .jr-media-volume) button:hover:not(:disabled, .jr-media-play) svg {
+    transform: translateY(-2px);
+  }
+
+  .jr-app .jr-media-buttons .jr-media-play:hover:not(:disabled) {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jr-media-record {
+    animation: none;
+  }
+}

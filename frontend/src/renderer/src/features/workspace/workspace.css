@@ -1,0 +1,222 @@
+.jr-desktop-tools.jr-workspace-tools {
+  margin-top: 7px;
+}
+
+.jr-pins {
+  display: grid;
+  gap: 7px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.jr-pins-heading,
+.jr-find-scope,
+.jr-ocr-footer,
+.jr-app-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+
+.jr-pins-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.jr-pins-heading h2 svg {
+  color: var(--accent-text);
+}
+
+.jr-app .jr-workspace-icon {
+  min-width: 34px;
+  padding-inline: 7px;
+}
+
+.jr-app .jr-pins-heading .jr-workspace-icon {
+  min-height: 32px;
+  background: transparent;
+}
+
+.jr-workspace-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.jr-workspace-note,
+.jr-find-scope p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.jr-find-scope p {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.jr-find-scope svg,
+.jr-result-open > svg:first-child,
+.jr-pin-types svg,
+.jr-managed-pins button:first-child svg {
+  color: var(--accent-text);
+}
+
+.jr-find-scope button,
+.jr-app-picker button {
+  flex: none;
+}
+
+.jr-find-scope p span,
+.jr-result-open span,
+.jr-result-open :is(strong, small),
+.jr-pins-shortcuts button span,
+.jr-managed-pins button span {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jr-find-form,
+.jr-ocr-result textarea,
+.jr-app-picker select {
+  min-width: 0;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 60%, var(--panel));
+}
+
+.jr-find-form {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 11px;
+  color: var(--muted);
+}
+
+.jr-find-form:focus-within,
+.jr-workspace-content :is(textarea, select):focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.jr-app .jr-find-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 0;
+  color: var(--ink);
+  border: 0;
+  outline: none;
+  background: none;
+}
+
+.jr-workspace-list,
+.jr-pins-shortcuts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jr-workspace-list {
+  max-height: min(34dvh, 340px);
+  overflow-y: auto;
+  padding: 3px;
+  margin: -3px;
+}
+
+.jr-workspace-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 5px;
+}
+
+.jr-workspace-list.jr-managed-pins li {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.jr-app .jr-result-open,
+.jr-app .jr-pins-shortcuts button,
+.jr-app .jr-managed-pins button:first-child {
+  width: 100%;
+  justify-content: flex-start;
+  min-width: 0;
+  text-align: left;
+}
+
+.jr-app .jr-result-open {
+  padding-block: 6px;
+}
+
+.jr-result-open span {
+  flex: 1;
+}
+
+.jr-result-open small {
+  color: var(--muted);
+}
+
+.jr-app .jr-pins-shortcuts button {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.jr-app .jr-all-pins {
+  justify-self: start;
+  min-height: 28px;
+  padding: 0;
+  color: var(--accent-text);
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+}
+
+.jr-pin-types,
+.jr-ocr-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.jr-app-picker select {
+  flex: 1;
+  min-height: 36px;
+  padding: 0 8px;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.jr-app :is(.jr-ocr-capture, .jr-app-picker button) {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.jr-ocr-result {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.jr-ocr-result textarea {
+  width: 100%;
+  padding: 8px 10px;
+  resize: vertical;
+  font: 400 13px/1.55 var(--mono);
+}
+
+.jr-ocr-footer button {
+  flex: none;
+}
