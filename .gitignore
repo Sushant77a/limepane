@@ -1,0 +1,15 @@
+node_modules/
+out/
+frontend/release/
+*.tsbuildinfo
+bin/
+obj/
+TestResults/
+*.csproj.user
+*.sln.DotSettings.user
+backend/Jarvis.Presentation/Logs/
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.local.json
