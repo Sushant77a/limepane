@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../Jarvis.Application/Jarvis.Application.csproj" />
+    <ProjectReference Include="../Jarvis.Domain/Jarvis.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
