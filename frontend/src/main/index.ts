@@ -1,3 +1,4 @@
+import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { app, BrowserWindow, ipcMain, shell } from 'electron'
 import { weatherAttributionUrl } from '../shared/weather'
@@ -10,6 +11,13 @@ import { registerSports } from './desktop/registerSports'
 import { registerTerminalWorkspace } from './desktop/registerTerminalWorkspace'
 import { registerWorkspaceTools } from './desktop/registerWorkspaceTools'
 
+// Keep the existing Electron profile across the product rename.
+if (!app.commandLine.hasSwitch('user-data-dir')) {
+  const profile = join(app.getPath('appData'), 'Jarvis')
+  mkdirSync(profile, { recursive: true, mode: 0o700 })
+  app.setPath('userData', profile)
+}
+
 let commandCenter: BrowserWindow | null = null
 let terminalWindow: BrowserWindow | null = null
 let quitting = false
@@ -17,7 +25,7 @@ let quitting = false
 function createWindow(page: 'command-center' | 'terminal'): BrowserWindow {
   const terminal = page === 'terminal'
   const window = new BrowserWindow({
-    title: terminal ? 'Jarvis Terminal' : 'Jarvis',
+    title: terminal ? 'Limepane Terminal' : 'Limepane',
     width: 1100,
     height: 760,
     minWidth: 360,

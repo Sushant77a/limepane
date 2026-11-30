@@ -21,7 +21,7 @@ export function registerOpenCode(ownsWindow: (window: BrowserWindow) => boolean)
     try {
       return await askOpenCode(app.getPath('home'), value.trim(), request.signal)
     } catch {
-      return { status: 'error', message: 'Jarvis couldn’t prepare an OpenCode session. Try again.' }
+      return { status: 'error', message: 'Limepane couldn’t prepare an OpenCode session. Try again.' }
     } finally {
       event.sender.removeListener('destroyed', abort)
       event.sender.removeListener('render-process-gone', abort)

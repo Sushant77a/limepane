@@ -1,4 +1,4 @@
-# Jarvis backend
+# Limepane backend
 
 This solution follows SprintLearning’s four project boundaries and shared build conventions.
 

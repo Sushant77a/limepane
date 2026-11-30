@@ -10,7 +10,7 @@ export function DsaWorkspace({ onBack }: { onBack: () => void }) {
     <main className="jr-app dsa-workspace" aria-labelledby="dsa-title">
       <header className="dsa-header">
         <button type="button" className="dsa-back" onClick={onBack} autoFocus>
-          <ArrowLeft aria-hidden="true" /> Back to Jarvis
+          <ArrowLeft aria-hidden="true" /> Back to Limepane
         </button>
         <h1 id="dsa-title">DSA Understander</h1>
         <WindowControls />

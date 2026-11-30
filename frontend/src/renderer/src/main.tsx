@@ -10,7 +10,7 @@ import './styles/global.css'
 import './styles/dialog.css'
 
 const root = document.getElementById('root')
-if (!root) throw new Error('Jarvis needs a root element.')
+if (!root) throw new Error('Limepane needs a root element.')
 
 createRoot(root).render(
   <StrictMode>

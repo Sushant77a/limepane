@@ -7,7 +7,7 @@ export function verifySender(event: IpcMainInvokeEvent) {
   const window = BrowserWindow.fromWebContents(event.sender)
   if (!window || !event.senderFrame
     || event.senderFrame !== event.sender.mainFrame) {
-    throw new Error('Desktop controls are available in the Jarvis window.')
+    throw new Error('Desktop controls are available in the Limepane window.')
   }
   return window
 }

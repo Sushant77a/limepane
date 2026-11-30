@@ -14,9 +14,9 @@ const requestTimeout = 90_000
 const config = JSON.stringify({
   agents: {
     [agent]: {
-      description: 'Text replies for the Jarvis desktop assistant.',
+      description: 'Text replies for the Limepane desktop assistant.',
       mode: 'primary',
-      system: 'You are Jarvis, a desktop chat assistant. Answer in text. Do not claim to have used tools or taken actions on the computer.',
+      system: 'You are Limepane, a desktop chat assistant. Answer in text. Do not claim to have used tools or taken actions on the computer.',
       steps: 1,
       permissions: [{ action: '*', resource: '*', effect: 'deny' }],
     },
@@ -108,7 +108,7 @@ function readReply(stdout: string, failed: boolean): OpenCodeReply {
 
 function runClient(executable: string, url: string, prompt: string, cwd: string, env: NodeJS.ProcessEnv, signal: AbortSignal) {
   return new Promise<OpenCodeReply>((resolve) => {
-    const args = ['run', '--server', url, '--format', 'json', '--agent', agent, '--title', 'Jarvis chat']
+    const args = ['run', '--server', url, '--format', 'json', '--agent', agent, '--title', 'Limepane chat']
     const client = execFile(executable, args, { cwd, env, signal, killSignal: 'SIGKILL', maxBuffer: 512 * 1024 }, (error, stdout) => {
       resolve(readReply(stdout, error !== null))
     })
@@ -120,7 +120,7 @@ function runClient(executable: string, url: string, prompt: string, cwd: string,
 export async function askOpenCode(home: string, prompt: string, cancelled: AbortSignal): Promise<OpenCodeReply> {
   const executable = await findOpenCode(home)
   if (cancelled.aborted) return { status: 'cancelled' }
-  if (!executable) return { status: 'error', message: 'Jarvis couldn’t find the OpenCode CLI. Install OpenCode V2 or add it to your PATH, then retry.' }
+  if (!executable) return { status: 'error', message: 'Limepane couldn’t find the OpenCode CLI. Install OpenCode V2 or add it to your PATH, then retry.' }
 
   const cwd = await mkdtemp(join(tmpdir(), 'jarvis-opencode-'))
   const deadline = AbortSignal.timeout(requestTimeout)
@@ -149,7 +149,7 @@ export async function askOpenCode(home: string, prompt: string, cancelled: Abort
     return reply
   } catch {
     if (cancelled.aborted) return { status: 'cancelled' }
-    return { status: 'error', message: 'Jarvis couldn’t start a private OpenCode session. Check that OpenCode V2 runs in the terminal, then retry here.' }
+    return { status: 'error', message: 'Limepane couldn’t start a private OpenCode session. Check that OpenCode V2 runs in the terminal, then retry here.' }
   } finally {
     if (server) await closeServer(server)
     await rm(cwd, { recursive: true, force: true }).catch(() => undefined)

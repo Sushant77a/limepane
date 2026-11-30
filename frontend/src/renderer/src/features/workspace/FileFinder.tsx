@@ -127,7 +127,7 @@ export function FileFinder({ onPinsChange }: Props) {
                 })}
               </ul>}
             </>
-          ) : <p className="jr-workspace-note">Open the Jarvis desktop app to search your files.</p>}
+          ) : <p className="jr-workspace-note">Open the Limepane desktop app to search your files.</p>}
         </div>
       </AppDialog>
     </>

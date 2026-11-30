@@ -1,8 +1,8 @@
-# Jarvis (Preview)
+# Limepane (Preview)
 
-Jarvis is a personal desktop assistant for Linux, built with Electron, React, and TypeScript. Its Command Center brings everyday tools into one app.
+Limepane is a personal desktop assistant for Linux, built with Electron, React, and TypeScript. Its Command Center brings everyday tools into one app.
 
-Jarvis is currently in preview. Features and setup may change as development continues.
+Limepane is currently in preview. Features and setup may change as development continues.
 
 - Organize real shell sessions in saved terminal groups and work across split panes.
 - Manage local tasks, notes, and pinned apps, files, and folders.
@@ -17,8 +17,8 @@ The separate ASP.NET Core backend provides a SQLite-backed to-do API. The deskto
 Install Git and Node.js 22.12 or later with npm. Clone the repository and install the desktop dependencies.
 
 ```sh
-git clone https://github.com/Sushant77a/jarvis.git
-cd jarvis/frontend
+git clone https://github.com/Sushant77a/jarvis.git limepane
+cd limepane/frontend
 npm ci
 ```
 
@@ -26,10 +26,10 @@ Use `npm run dev` to open the development app. These commands build and launch t
 
 ```sh
 npm run package:linux
-./release/Jarvis-linux-$(node -p 'process.arch')/jarvis
+./release/Limepane-linux-$(node -p 'process.arch')/limepane
 ```
 
-Keep the entire bundle directory together when you move it. For typed AI chat, install and configure OpenCode, then select **OpenCode CLI** in Jarvis Settings.
+Keep the entire bundle directory together when you move it. For typed AI chat, install and configure OpenCode, then select **OpenCode CLI** in Limepane Settings.
 
 ## Run the optional API
 
@@ -44,13 +44,13 @@ The API listens locally at `http://127.0.0.1:5189`. Check it with `curl http://1
 
 ## License
 
-You may use, fork, modify, and share Jarvis's original project code at no cost for noncommercial purposes. Commercial use requires separate permission. When sharing copies, include the terms or their official URL and any required notices. [PolyForm Noncommercial License 1.0.0](LICENSE.md)
+You may use, fork, modify, and share Limepane's original project code at no cost for noncommercial purposes. Commercial use requires separate permission. When sharing copies, include the terms or their official URL and any required notices. [PolyForm Noncommercial License 1.0.0](LICENSE.md)
 
 Third-party components retain their upstream licenses. External data services have their own terms.
 
-- Weather data comes from Open-Meteo under CC BY 4.0. Jarvis rounds temperatures and uses GeoNames location data via Open-Meteo. The free Open-Meteo API is for noncommercial use. [Weather data license](https://open-meteo.com/en/licence) · [API terms](https://open-meteo.com/en/terms) · [GeoNames](https://www.geonames.org/)
+- Weather data comes from Open-Meteo under CC BY 4.0. Limepane rounds temperatures and uses GeoNames location data via Open-Meteo. The free Open-Meteo API is for noncommercial use. [Weather data license](https://open-meteo.com/en/licence) · [API terms](https://open-meteo.com/en/terms) · [GeoNames](https://www.geonames.org/)
 - Formula 1 schedule data comes from Jolpica-F1 under CC BY-NC-SA 4.0. Cricket data comes from CricAPI, which requires your own API key. [Jolpica-F1 terms](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md) · [CricAPI terms](https://cricketdata.org/terms-of-use/)
 
 ## Contact
 
-For questions about Jarvis or its license, email Sushant at [sushant.77a@gmail.com](mailto:sushant.77a@gmail.com).
+For questions about Limepane or its license, email Sushant at [sushant.77a@gmail.com](mailto:sushant.77a@gmail.com).

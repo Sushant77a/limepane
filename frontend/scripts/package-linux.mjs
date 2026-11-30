@@ -10,12 +10,12 @@ if (process.platform !== 'linux') {
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const release = join(root, 'release')
-const output = join(release, `Jarvis-linux-${process.arch}`)
 const require = createRequire(import.meta.url)
 const runtime = require('electron')
 const { name, productName, desktopName, version, main } = JSON.parse(
   await readFile(join(root, 'package.json'), 'utf8'),
 )
+const output = join(release, `${productName}-linux-${process.arch}`)
 
 // Include dependencies that load WASM, native binaries, or other files at runtime.
 const { dependencies } = JSON.parse(execFileSync('npm', ['ls', '--omit=dev', '--all', '--long', '--json'], {
@@ -33,10 +33,10 @@ for (const name of ['tesseract.js', '@tesseract.js-data/eng', '@lydell/node-pty'
 }
 
 await mkdir(release, { recursive: true })
-const staging = await mkdtemp(join(release, '.jarvis-'))
+const staging = await mkdtemp(join(release, `.${name}-`))
 try {
   await cp(dirname(runtime), staging, { recursive: true, verbatimSymlinks: true })
-  await rename(join(staging, 'electron'), join(staging, 'jarvis'))
+  await rename(join(staging, 'electron'), join(staging, name))
   const app = join(staging, 'resources', 'app')
   await mkdir(app, { recursive: true })
   await writeFile(
@@ -50,7 +50,7 @@ try {
   }
   await rm(output, { recursive: true, force: true })
   await rename(staging, output)
-  console.log(`Packaged Jarvis at ${join(output, 'jarvis')}`)
+  console.log(`Packaged ${productName} at ${join(output, name)}`)
 } finally {
   await rm(staging, { recursive: true, force: true })
 }

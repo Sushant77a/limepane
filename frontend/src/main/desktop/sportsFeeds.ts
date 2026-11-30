@@ -17,7 +17,7 @@ async function json(url: string | URL, headers?: Record<string, string>) {
 
 export async function readSeason(year: number, version: string) {
   const data = await json(`https://api.jolpi.ca/ergast/f1/${year}/races/?limit=100`, {
-    'User-Agent': `Jarvis/${version}`,
+    'User-Agent': `Limepane/${version}`,
   })
   const races = object(object(data.MRData).RaceTable).Races
   if (!Array.isArray(races)) throw new Error('Jolpica returned an unreadable schedule.')

@@ -168,8 +168,8 @@ export function CommandCenter({ hidden, onOpenDsa }: {
     setReplySource(null)
     setStatus('thinking')
     const result: OpenCodeReply = api
-      ? await api.ask(prompt).catch(() => ({ status: 'error', message: 'Jarvis couldn’t reach OpenCode. Retry the request.' }))
-      : { status: 'error', message: 'Open the Jarvis desktop app to send prompts through OpenCode.' }
+      ? await api.ask(prompt).catch(() => ({ status: 'error', message: 'Limepane couldn’t reach OpenCode. Retry the request.' }))
+      : { status: 'error', message: 'Open the Limepane desktop app to send prompts through OpenCode.' }
     if (openCodeRequest.current !== request) return
     openCodeRequest.current = null
     setStatus('idle')
@@ -296,7 +296,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
   }
 
   return (
-    <main className="jr-app jr-home-app" hidden={hidden} data-state={status} aria-label="Jarvis Command Center">
+    <main className="jr-app jr-home-app" hidden={hidden} data-state={status} aria-label="Limepane Command Center">
       {orbGlow && (
         <div
           key={orbGlow.id}
@@ -309,7 +309,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
       <header className="jr-top">
         <div className="jr-brand">
           <span className="jr-logo"><Atom aria-hidden="true" /></span>
-          <span>JARVIS<small>Personal assistant</small></span>
+          <span>LIMEPANE<small>Personal assistant</small></span>
         </div>
         <WeatherClock />
         <div className="jr-top-actions">
@@ -356,7 +356,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
                 <div className="jr-response">
                   <div className="jr-response-header">
                     <div className="jr-answer-label">
-                      <Sparkles aria-hidden="true" /> Jarvis{replySource ? ` · ${replySource}` : ''}
+                      <Sparkles aria-hidden="true" /> Limepane{replySource ? ` · ${replySource}` : ''}
                     </div>
                     {lastRequest && status === 'idle' && (
                       <button type="button" className="jr-retry" onClick={() => {

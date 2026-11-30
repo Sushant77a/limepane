@@ -30,5 +30,5 @@ export function useDesktopStatus<T>(open: boolean, read: (() => Promise<T>) | un
     }
   }, [open, read])
 
-  return { status, setStatus, error: open && !read ? 'Open the Jarvis desktop app to use these controls.' : error }
+  return { status, setStatus, error: open && !read ? 'Open the Limepane desktop app to use these controls.' : error }
 }

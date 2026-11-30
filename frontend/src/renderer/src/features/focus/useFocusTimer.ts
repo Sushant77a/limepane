@@ -4,7 +4,7 @@ import type { FocusTimerAction, FocusTimerState } from '../../../../shared/focus
 export function useFocusTimer() {
   const api = window.jarvisFocusTimer
   const [state, setState] = useState<FocusTimerState | null>(null)
-  const [error, setError] = useState(api ? '' : 'Open the Jarvis desktop app to use Focus Time.')
+  const [error, setError] = useState(api ? '' : 'Open the Limepane desktop app to use Focus Time.')
   const [busy, setBusy] = useState(false)
   const applying = useRef(false)
 
@@ -20,7 +20,7 @@ export function useFocusTimer() {
     void api.read().then((next) => {
       if (active && !receivedUpdate) setState(next)
     }).catch(() => {
-      if (active && !receivedUpdate) setError('Couldn’t load Focus Time. Reopen Jarvis to try again.')
+      if (active && !receivedUpdate) setError('Couldn’t load Focus Time. Reopen Limepane to try again.')
     })
     return () => {
       active = false

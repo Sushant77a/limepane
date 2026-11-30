@@ -104,7 +104,7 @@ export function SportsCard({ active }: { active: boolean }) {
           </>
         ) : (
           <p className="jr-sports-detail">
-            {!api ? 'Open Jarvis desktop to load sports' : result?.status === 'needs-key' ? 'Add your CricAPI key'
+            {!api ? 'Open Limepane desktop to load sports' : result?.status === 'needs-key' ? 'Add your CricAPI key'
               : result?.status === 'error' ? result.message : snapshot ? 'No upcoming events in the feed' : 'Loading schedule…'}
           </p>
         )}

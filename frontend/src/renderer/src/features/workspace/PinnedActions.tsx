@@ -110,7 +110,7 @@ export function PinnedActions({ pins, onChange, onOpenFocusTimer }: Props) {
                 ))}
               </ul>}
             </>
-          ) : <p className="jr-workspace-note">Open the Jarvis desktop app to manage pins.</p>}
+          ) : <p className="jr-workspace-note">Open the Limepane desktop app to manage pins.</p>}
         </div>
       </AppDialog>
     </section>

@@ -142,7 +142,7 @@ export function TerminalWorkspace() {
   return (
     <main className="jr-app jr-terminal-app" data-tone="teal" aria-label="Terminal workspace" onKeyDownCapture={captureShortcut} onKeyUp={runShortcut}>
       <header className="jr-terminal-titlebar">
-        <h1><SquareTerminal aria-hidden="true" /> Jarvis Terminal</h1>
+        <h1><SquareTerminal aria-hidden="true" /> Limepane Terminal</h1>
         <WindowControls name="terminal window" escapeExitsFullScreen={false} />
       </header>
       <div className="jr-terminal-workspace">
@@ -236,7 +236,7 @@ export function TerminalWorkspace() {
           {!view.panes.length && (
             <div className="jr-terminal-empty">
               <SquareTerminal aria-hidden="true" />
-              <p>{api ? 'Open a terminal to start a shell.' : 'Open the Jarvis desktop app to start a terminal.'}</p>
+              <p>{api ? 'Open a terminal to start a shell.' : 'Open the Limepane desktop app to start a terminal.'}</p>
             </div>
           )}
         </div>

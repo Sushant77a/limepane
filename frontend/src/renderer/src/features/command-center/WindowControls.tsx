@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Maximize, Minus, X } from 'lucide-react'
 
-export function WindowControls({ name = 'Jarvis', escapeExitsFullScreen = true }: { name?: string; escapeExitsFullScreen?: boolean }) {
+export function WindowControls({ name = 'Limepane', escapeExitsFullScreen = true }: { name?: string; escapeExitsFullScreen?: boolean }) {
   const controls = window.jarvisWindow
 
   useEffect(() => {

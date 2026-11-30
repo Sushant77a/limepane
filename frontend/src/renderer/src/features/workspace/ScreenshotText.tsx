@@ -62,7 +62,7 @@ export function ScreenshotText() {
                 <button type="button" disabled={!text.trim() || busy} onClick={() => void copy()}><Copy aria-hidden="true" /> Copy text</button>
               </div>
             </>
-          ) : <p className="jr-workspace-note">Open the Jarvis desktop app to extract text.</p>}
+          ) : <p className="jr-workspace-note">Open the Limepane desktop app to extract text.</p>}
         </div>
       </AppDialog>
     </>

@@ -64,7 +64,7 @@ export function QuickSummon({ onSubmit, maxLength }: { onSubmit: (command: strin
           </label>
           <button type="submit" className="jr-preview-submit"><ArrowUp aria-hidden="true" /> Send</button>
         </form>
-        <p className="jr-dialog-note">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> while Jarvis is focused.</p>
+        <p className="jr-dialog-note">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> while Limepane is focused.</p>
       </AppDialog>
     </>
   )
