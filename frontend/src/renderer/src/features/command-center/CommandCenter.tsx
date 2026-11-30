@@ -63,7 +63,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
   const media = useMediaControls(!hidden)
   const activeModel = primaryOffline ? preferences.secondary : preferences.primary
   const activeModelRef = useRef(activeModel)
-  const modelStatus = primaryOffline ? (activeModel ? 'Secondary active' : 'Unavailable') : 'Ready'
+  const modelStatus = primaryOffline ? (activeModel ? 'Secondary preview' : 'Simulated outage') : 'Preview only'
 
   useEffect(() => () => window.clearTimeout(timeout.current), [])
   useEffect(() => { activeModelRef.current = activeModel }, [activeModel])
@@ -123,9 +123,17 @@ export function CommandCenter({ hidden, onOpenDsa }: {
       return
     }
     const sample = sampleCommands.find(({ match }) => match.test(normalized))
+    if (!sample) {
+      window.clearTimeout(timeout.current)
+      setStatus('idle')
+      setLastRequest(null)
+      setReplyModel(null)
+      setReply(`Live AI replies are unavailable in this build. ${modelNames[activeModel ?? preferences.primary]} is a preview selection. Try the example commands below.`)
+      return
+    }
     runPreview({
-      reply: sample?.reply ?? 'Try a briefing, a focus timer, or “Open VS Code.”',
-      entries: sample ? [sample] : [],
+      reply: sample.reply,
+      entries: [sample],
       requiresModel: true,
     })
   }
@@ -231,7 +239,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
               <div className="jr-status-strip">
                 <span className="jr-state" role="status"><b aria-hidden="true" />{statusText[status]}</span>
                 <span className="jr-model-status" data-offline={!activeModel} role="status" aria-label="Model status">
-                  {modelNames[activeModel ?? preferences.primary]} · {modelStatus} (demo)
+                  {modelNames[activeModel ?? preferences.primary]} · {modelStatus}
                 </span>
               </div>
               <h1>At your command.</h1>
@@ -242,7 +250,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
                 <div className="jr-response">
                   <div className="jr-response-header">
                     <div className="jr-answer-label">
-                      <Sparkles aria-hidden="true" /> Jarvis{replyModel ? ` · ${modelNames[replyModel]}` : ''}
+                      <Sparkles aria-hidden="true" /> Jarvis{replyModel ? ` · ${modelNames[replyModel]} (preview)` : ''}
                     </div>
                     {lastRequest && status === 'idle' && (
                       <button type="button" className="jr-retry" onClick={() => runPreview(lastRequest)}>

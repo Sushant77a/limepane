@@ -1,6 +1,6 @@
 # Jarvis
 
-Jarvis is a local desktop assistant built with Electron, React, TypeScript, and Vite. This first milestone is the Command Center UI. The sample actions run as simulations in React.
+Jarvis is a local desktop assistant built with Electron, React, TypeScript, and Vite. The Command Center uses scripted replies for its sample commands. Local Qwen and OpenCode CLI in Settings are preview selections.
 
 ## Run it
 

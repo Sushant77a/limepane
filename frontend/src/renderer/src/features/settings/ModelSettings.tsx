@@ -6,12 +6,12 @@ import './model-settings.css'
 const providers = [
   {
     value: 'local-qwen',
-    description: 'Qwen running on your other PC via Tailscale.',
+    description: 'Preview a Qwen connection over Tailscale.',
     Icon: Network,
   },
   {
     value: 'opencode-cli',
-    description: 'Use OpenCode from this computer.',
+    description: 'Preview a connection to the OpenCode CLI.',
     Icon: SquareTerminal,
   },
 ] as const
@@ -101,7 +101,7 @@ export function ModelSettings({ preferences, primaryOffline, onPreferencesChange
             Simulate primary outage
           </label>
         </div>
-        <p className="jr-dialog-note">Model availability is simulated. Your choices are saved on this device.</p>
+        <p className="jr-dialog-note">This build uses scripted replies. Model selection and failover are previews. Your choices are saved on this device.</p>
       </dialog>
     </>
   )
