@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { SquareTerminal } from 'lucide-react'
 import type { Pin } from '../../../../shared/workspaceTools'
+import { DsaLauncher } from '../dsa/DsaLauncher'
 import { FileFinder } from './FileFinder'
 import { PinnedActions } from './PinnedActions'
 import { QuickNotes } from './QuickNotes'
@@ -51,6 +52,7 @@ export function WorkspaceTools({ onFocusMode }: { onFocusMode: () => void }) {
         <ScreenshotText />
         <TodoList />
         <QuickNotes />
+        <DsaLauncher />
         <button type="button" onClick={() => void openTerminal()}>
           <SquareTerminal aria-hidden="true" /> Terminal workspace
         </button>

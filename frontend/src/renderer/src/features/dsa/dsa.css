@@ -1,0 +1,565 @@
+.jr-app .dsa-dialog {
+  --paper: #faf7ee;
+  --sidebar: #f4efe3;
+  --surface: #fffcf5;
+  --board: #ede7d7;
+  --rule: #d9d1bf;
+  --text: #302d25;
+  --subtle: #615b4f;
+  --olive: #3f5846;
+  --accent-text: #536b57;
+  width: min(1370px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  color: var(--text);
+  color-scheme: light;
+  background: var(--paper);
+  border: 1px solid #dfd5c1;
+  border-radius: 18px;
+  box-shadow: 0 30px 95px #17130e75;
+  font-size: 15px;
+  -webkit-app-region: no-drag;
+}
+
+.dsa-dialog::backdrop {
+  background: #272219b8;
+}
+
+.dsa-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px clamp(16px, 2.8vw, 34px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.dsa-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.dsa-heading h2 {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.dsa-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: var(--olive);
+  background: #e9ecde;
+  border: 1px solid #d8ddcb;
+  border-radius: 9px;
+}
+
+.jr-app .dsa-mark svg {
+  width: 19px;
+  height: 19px;
+}
+
+.dsa-layout {
+  display: grid;
+  grid-template-columns: clamp(230px, 26%, 322px) minmax(0, 1fr);
+}
+
+.dsa-sidebar {
+  display: grid;
+  align-content: start;
+  gap: 30px;
+  padding: 24px clamp(16px, 2.2vw, 28px);
+  border-inline-end: 1px solid var(--rule);
+  background: var(--sidebar);
+}
+
+.dsa-question,
+.dsa-lessons {
+  display: grid;
+  gap: 7px;
+}
+
+.dsa-question > label,
+.dsa-lessons h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.dsa-dialog :is(.dsa-question p, .dsa-lesson-header p, .dsa-step p) {
+  color: var(--subtle);
+  overflow-wrap: anywhere;
+}
+
+.dsa-question > p {
+  font-size: 13px;
+}
+
+.dsa-dialog :is(textarea, input[type="text"]) {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  font: inherit;
+}
+
+.dsa-question textarea {
+  min-height: 90px;
+  margin-block: 3px;
+  resize: vertical;
+}
+
+.dsa-dialog textarea::placeholder {
+  color: #746c5e;
+}
+
+.dsa-dialog textarea:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.jr-app .dsa-dialog button {
+  min-height: 36px;
+  color: var(--text);
+  background: transparent;
+  border-color: transparent;
+  font-size: 14px;
+}
+
+.jr-app .dsa-dialog button:hover:not(:disabled) {
+  background: #e8e1d2;
+}
+
+.jr-app .dsa-dialog button:disabled {
+  cursor: default;
+}
+
+.jr-app .dsa-dialog .dsa-primary {
+  padding-inline: 12px;
+  color: #fffdf5;
+  background: var(--olive);
+  font-weight: 600;
+}
+
+.jr-app .dsa-dialog .dsa-primary:hover:not(:disabled) {
+  color: #fffdf5;
+  background: #304638;
+}
+
+.jr-app .dsa-question .dsa-primary {
+  justify-content: space-between;
+}
+
+.jr-app .dsa-lessons button {
+  justify-content: start;
+  text-align: start;
+}
+
+.jr-app .dsa-lessons button[aria-current],
+.jr-app .dsa-dialog button[aria-pressed="true"] {
+  color: #304937;
+  background: #e5e9dc;
+  border-color: #cbd6c4;
+  font-weight: 600;
+}
+
+.dsa-lesson-arrow {
+  margin-inline-start: auto;
+}
+
+.dsa-main {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 15px;
+  padding: 22px clamp(16px, 2.8vw, 34px) 26px;
+}
+
+.dsa-lesson-header,
+.dsa-stage-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.dsa-lesson-header h3 {
+  margin: 0 0 3px;
+  font-size: clamp(27px, 3.1vw, 42px);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+}
+
+.dsa-lesson-header p {
+  font-size: 14px;
+}
+
+.jr-app .dsa-dialog .dsa-secondary {
+  flex: none;
+  border-color: var(--rule);
+  background: var(--paper);
+}
+
+.jr-app .dsa-dialog .dsa-icon-button {
+  width: 36px;
+  padding: 0;
+}
+
+.dsa-example:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  padding: 11px;
+  background: var(--sidebar);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.dsa-example label {
+  display: grid;
+  flex: 1 1 105px;
+  gap: 4px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.dsa-example label:first-child {
+  flex-basis: 240px;
+}
+
+.dsa-example input {
+  min-height: 36px;
+}
+
+.dsa-error {
+  flex-basis: 100%;
+  font-size: 13px;
+}
+
+.jr-app .dsa-dialog .dsa-error {
+  color: #842d20;
+}
+
+.dsa-stage {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--board);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+
+.dsa-stage-top {
+  padding: 9px 12px 0;
+}
+
+.dsa-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 14px;
+}
+
+.dsa-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--role-ink, var(--subtle));
+  font-size: 12px;
+}
+
+.jr-app .dsa-legend svg {
+  width: 14px;
+  height: 14px;
+}
+
+.dsa-viewport {
+  position: relative;
+  height: clamp(245px, 40dvh, 420px);
+  overflow: hidden;
+  perspective: 1050px;
+  background:
+    radial-gradient(ellipse at 50% 50%, #f8f4e7 0, transparent 68%),
+    radial-gradient(#c9c0aa 1px, transparent 1.1px) center / 19px 19px;
+}
+
+.dsa-board {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(var(--board-scale)) rotateX(28deg) rotateY(-13deg) rotateZ(-9deg);
+  transform-style: preserve-3d;
+}
+
+.dsa-board-base {
+  position: absolute;
+  inset: 5px 2px 1px;
+  border: 1px solid #cabfa5;
+  border-radius: 14px;
+  background: #f8f2e2d9;
+  box-shadow: 0 9px 0 #cfc2a8, 1px 17px 22px #6c5b3c33;
+}
+
+.dsa-edge {
+  position: absolute;
+  height: 2px;
+  background: #8e8063;
+  transform-origin: 0 50%;
+}
+
+:is(.dsa-tile, .dsa-legend span)[data-role="active"] {
+  --tile-face: #f4d692;
+  --tile-wall: #c19853;
+  --role-ink: #68491c;
+}
+
+:is(.dsa-tile, .dsa-legend span)[data-role="marked"] {
+  --tile-face: #d6e5e6;
+  --tile-wall: #9cbdc0;
+  --role-ink: #344f56;
+}
+
+:is(.dsa-tile, .dsa-legend span)[data-role="done"] {
+  --tile-face: #dce8d7;
+  --tile-wall: #9bb499;
+  --role-ink: #36513c;
+}
+
+:is(.dsa-tile, .dsa-legend span)[data-role="muted"] {
+  --tile-face: #ebe5d9;
+  --tile-wall: #c5bdaf;
+  --role-ink: #6c6254;
+}
+
+.dsa-tile {
+  --tile-depth: 10px;
+  position: absolute;
+  width: 73px;
+  height: 56px;
+  transform: translate(-50%, -57%);
+  transform-style: preserve-3d;
+}
+
+.dsa-tile[data-graph="true"] {
+  width: 56px;
+  transform: translate(-50%, -50%);
+}
+
+.dsa-tile[data-role="active"] {
+  --tile-depth: 22px;
+}
+
+.dsa-tile-top {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--role-ink, var(--text));
+  background: var(--tile-face, #fdf9ef);
+  border: 1px solid var(--tile-wall, #c8bca4);
+  border-radius: 5px;
+  transform: translateZ(var(--tile-depth));
+  font: 600 25px/1 "Space Grotesk", sans-serif;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.dsa-tile-top [data-long="true"] {
+  font-size: 16px;
+}
+
+.jr-app .dsa-tile-icon {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 11px;
+  height: 11px;
+}
+
+.dsa-tile-front,
+.dsa-tile-side {
+  position: absolute;
+  background: var(--tile-wall, #c8bca4);
+}
+
+.dsa-tile-front {
+  top: 100%;
+  inset-inline: 1px;
+  height: var(--tile-depth);
+  transform: translateZ(var(--tile-depth)) rotateX(-90deg);
+  transform-origin: center top;
+}
+
+.dsa-tile-side {
+  top: 1px;
+  bottom: 1px;
+  left: 100%;
+  width: var(--tile-depth);
+  background: color-mix(in srgb, var(--tile-wall, #c8bca4) 87%, #332a1c);
+  transform: translateZ(var(--tile-depth)) rotateY(90deg);
+  transform-origin: left center;
+}
+
+.dsa-tile-index {
+  position: absolute;
+  top: calc(100% + 5px);
+  width: 100%;
+  color: var(--subtle);
+  text-align: center;
+  transform: translateZ(1px);
+  font: 500 12px/1 var(--mono);
+}
+
+.dsa-viewport[data-flat="true"] .dsa-board {
+  transform: translate(-50%, -50%) scale(var(--board-scale));
+}
+
+.dsa-viewport[data-flat="true"] .dsa-board-base {
+  box-shadow: none;
+}
+
+.dsa-viewport[data-flat="true"] .dsa-tile {
+  --tile-depth: 0px;
+}
+
+.dsa-playback,
+.dsa-playback-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dsa-playback {
+  gap: 9px 14px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.jr-app .dsa-playback .dsa-play {
+  width: 39px;
+  padding: 0;
+}
+
+.dsa-playback input {
+  flex: 1 1 90px;
+  min-width: 70px;
+  margin: 3px;
+  accent-color: var(--olive);
+}
+
+.dsa-playback output {
+  color: var(--subtle);
+  font: 500 12px/1.4 var(--mono);
+}
+
+.dsa-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 14px 22px;
+  padding: 3px 1px 0;
+}
+
+.dsa-step h4 {
+  margin: 0 0 5px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.dsa-step p {
+  max-width: 62ch;
+  font-size: 14px;
+}
+
+.dsa-facts,
+.dsa-complexity {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.dsa-facts div,
+.dsa-complexity div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 10px;
+}
+
+.dsa-facts div {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dsa-step dt,
+.dsa-complexity dt {
+  color: var(--subtle);
+}
+
+.dsa-main dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+}
+
+.dsa-complexity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+
+.jr-app .dsa-loading {
+  padding: 24px;
+}
+
+@media (max-width: 760px) {
+  .dsa-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dsa-sidebar {
+    gap: 15px;
+    padding-block: 15px;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .dsa-lessons {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .dsa-lessons h3 {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 470px) {
+  .jr-app .dsa-dialog {
+    width: calc(100vw - 16px);
+  }
+
+  .dsa-step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsa-tile-top {
+    transition: none;
+  }
+}

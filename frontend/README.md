@@ -25,6 +25,8 @@ Open **To-do list** under Activity to plan tasks by weekday and due date. New ta
 
 Open **Quick Notes** under Activity to jot down a note. New notes start with today’s date. Search saved notes by text or date, and press `Ctrl+Enter` in the editor to save. Jarvis saves notes in the local app profile.
 
+Open **DSA Understander** under Activity to step through binary search, Two Sum, a fixed-size sliding window, bubble sort, or breadth-first search on an undirected graph. Paste a question to match a lesson, or choose a concept and edit its example. Play, rewind, or scrub the steps, and switch between an angled 3D board and a top view. The workspace processes questions and examples locally.
+
 Open **Terminal workspace** under Activity to launch a separate maximized window. The left sidebar organizes shell sessions in named groups. Create a group and pick its start folder, then select it before opening a terminal. Group names and folders are saved in the local app profile. Changing a group's folder applies to new shells. You can show shells from different groups in the two split panes. Use `Ctrl+Shift+T` to open a terminal, `Ctrl+Shift+W` to close the active terminal, and `Ctrl+Shift+C` or `Ctrl+Shift+V` to copy or paste. Closing the terminal window keeps its sessions running until you quit Jarvis.
 
 Use the arrow beside a group to expand or collapse its shell list. The sidebar follows titles published by running terminal apps and uses a numbered shell label when a title is absent or cleared. In Codex, use `/rename` to name the chat and `/title` to include the thread name in the terminal title. In Claude Code, use `claude --name "Fix login"` to set a session name.
@@ -46,6 +48,7 @@ src/
       app/                             App root
       features/
         command-center/                Command Center screen, orb, and sample commands
+        dsa/                           Interactive algorithm lessons and 3D board
         desktop/                       PC status and media controls
         terminal/                      Dedicated terminal window, shell sidebar, and split panes
         workspace/                     File finder, pinned actions, screenshot OCR, to-do list, and notes
