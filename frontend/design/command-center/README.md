@@ -1,5 +1,7 @@
 # Command Center mockups
 
+These five concept images were generated with OpenAI image generation while Limepane was called Jarvis.
+
 ## Orb and cards with a smaller orb
 
 ![The Jarvis Command Center with a smaller orb, the Activity sidebar, and four slim glass cards](orb-and-cards-v3.png)
