@@ -35,6 +35,12 @@ Use the arrow beside a group to expand or collapse its shell list. The sidebar f
 
 Run `npm run package:linux` on Linux to build a launchable bundle under `release/`. Open the `jarvis` executable inside `Jarvis-linux-<architecture>`. Keep the files in that directory together when moving the app.
 
+## Command Center design previews
+
+![The Orb and Cards v2 design reference, with the Activity sidebar and four slim glass cards](design/command-center/orb-and-cards-v2.png)
+
+Compare other versions and layouts in the [mockup gallery](design/command-center/README.md).
+
 ## Source layout
 
 ```text
