@@ -45,6 +45,12 @@ Open **Terminal workspace** under Activity to launch a separate maximized window
 
 Use the arrow beside a group to expand or collapse its shell list. The sidebar follows titles published by running terminal apps and uses a numbered shell label when a title is absent or cleared. In Codex, use `/rename` to name the chat and `/title` to include the thread name in the terminal title. In Claude Code, use `claude --name "Fix login"` to set a session name.
 
+## Sports card
+
+Switch between **F1** and **Cricket** on the Command Center. F1 uses the [Jolpica schedule](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md) and shows times in your local time zone. **Scheduled now** refers to the published race start. Cricket shows an in-progress match or an upcoming fixture from [CricAPI](https://cricketdata.org/terms-of-use/) and includes the score when available.
+
+On the Cricket tab, choose **Add key** and paste your own [CricAPI key](https://cricketdata.org/signup.aspx). Jarvis uses the desktop credential store when available. If it stores the key for this session only, set `JARVIS_CRICAPI_KEY` in the desktop app’s environment to use it across restarts. Electron fetches and caches the data locally.
+
 ## Package for Linux
 
 Run `npm run package:linux` on Linux to build a launchable bundle under `release/`. Open the `jarvis` executable inside `Jarvis-linux-<architecture>`. Keep the files in that directory together when moving the app.

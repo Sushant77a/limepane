@@ -354,7 +354,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
           </div>
         </section>
 
-        <CommandCards todo={todo} pc={pc} media={media} onOpenDsa={onOpenDsa}
+        <CommandCards todo={todo} pc={pc} media={media} onOpenDsa={onOpenDsa} active={!hidden}
           onOpenTerminal={() => terminalLauncher.current?.click()}
           onOpenNotes={() => notesLauncher.current?.click()} />
 

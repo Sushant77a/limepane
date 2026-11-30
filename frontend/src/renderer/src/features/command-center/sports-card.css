@@ -1,0 +1,89 @@
+.jr-card.jr-sports-card {
+  --sport-accent: #ff9489;
+  border-color: color-mix(in srgb, var(--sport-accent) 30%, var(--glass-edge));
+  background: linear-gradient(140deg, color-mix(in srgb, var(--sport-accent) 11%, transparent), transparent 74%), #252a2bd9;
+  padding-block: 5px;
+}
+
+.jr-sports-card[data-sport="cricket"] { --sport-accent: #8de9ad; }
+
+.jr-sports-header, .jr-sports-switch, .jr-sports-footer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jr-sports-header {
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.jr-app .jr-sports-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+}
+
+.jr-app .jr-sports-header h2 svg { width: 13px; height: 13px; color: var(--sport-accent); }
+
+.jr-sports-switch {
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  background: #111617a8;
+}
+
+.jr-app .jr-sports-switch button {
+  min-height: 22px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.jr-app .jr-sports-switch button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--sport-accent) 23%, #17201c);
+  color: var(--sport-accent);
+}
+
+.jr-app .jr-sports-switch button:hover { color: var(--ink); }
+
+.jr-sports-event {
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+.jr-sports-event p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jr-sports-name { font-size: 12px; font-weight: 600; }
+.jr-sports-detail { color: var(--muted); font-size: 11px; }
+.jr-sports-detail b { color: var(--sport-accent); font-weight: 600; }
+
+.jr-sports-footer {
+  min-height: 17px;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.jr-sports-footer a, .jr-sports-card .jr-dialog-note a { color: inherit; text-underline-offset: 2px; }
+
+.jr-app .jr-sports-footer button {
+  min-height: 20px;
+  gap: 2px;
+  padding: 0 2px;
+  border: 0;
+  color: var(--sport-accent);
+  background: transparent;
+  font-size: 10px;
+}
+
+.jr-app .jr-sports-footer button svg { width: 11px; height: 11px; }

@@ -1,9 +1,11 @@
 import { join } from 'node:path'
 import { app, BrowserWindow, ipcMain, shell } from 'electron'
 import { weatherAttributionUrl } from '../shared/weather'
+import { cricApiSignupUrl, cricApiTermsUrl, jolpicaTermsUrl } from '../shared/sports'
 import { windowControlChannel } from '../shared/windowControls'
 import { registerDesktopControls } from './desktop/registerDesktopControls'
 import { registerOpenCode } from './desktop/registerOpenCode'
+import { registerSports } from './desktop/registerSports'
 import { registerTerminalWorkspace } from './desktop/registerTerminalWorkspace'
 import { registerWorkspaceTools } from './desktop/registerWorkspaceTools'
 
@@ -34,9 +36,9 @@ function createWindow(page: 'command-center' | 'terminal'): BrowserWindow {
   })
 
   window.webContents.setWindowOpenHandler(({ url }) => {
-    if (!terminal && url === weatherAttributionUrl) {
-      void shell.openExternal(weatherAttributionUrl).catch((error: unknown) => {
-        console.error('Could not open the weather attribution link.', error)
+    if (!terminal && [weatherAttributionUrl, cricApiSignupUrl, cricApiTermsUrl, jolpicaTermsUrl].includes(url)) {
+      void shell.openExternal(url).catch((error: unknown) => {
+        console.error('Could not open the provider link.', error)
       })
     }
     return { action: 'deny' }
@@ -95,6 +97,7 @@ function openTerminalWindow() {
 void app.whenReady().then(() => {
   registerDesktopControls()
   registerOpenCode((window) => window === commandCenter)
+  registerSports((window) => window === commandCenter)
   registerTerminalWorkspace({ openWindow: openTerminalWindow, ownsWindow: (window) => window === terminalWindow })
   registerWorkspaceTools()
   ipcMain.on(windowControlChannel, (event, action: unknown) => {

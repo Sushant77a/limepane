@@ -1,6 +1,7 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import { desktopChannels, type DesktopControls } from '../shared/desktopControls'
 import { openCodeChannels, type OpenCodeApi } from '../shared/openCode'
+import { sportsChannels, type SportsApi } from '../shared/sports'
 import { terminalChannels, type TerminalEvent, type TerminalWorkspaceApi } from '../shared/terminalWorkspace'
 import { windowControlChannel, type WindowControl } from '../shared/windowControls'
 import { workspaceChannels, type WorkspaceTools } from '../shared/workspaceTools'
@@ -23,6 +24,12 @@ const openCode: OpenCodeApi = {
 }
 
 contextBridge.exposeInMainWorld('jarvisOpenCode', openCode)
+
+const sports: SportsApi = {
+  read: (sport) => ipcRenderer.invoke(sportsChannels.read, sport),
+  saveCricketKey: (key) => ipcRenderer.invoke(sportsChannels.saveCricketKey, key),
+}
+contextBridge.exposeInMainWorld('jarvisSports', sports)
 
 const workspace: WorkspaceTools = {
   chooseSearchFolder: () => ipcRenderer.invoke(workspaceChannels.chooseSearchFolder),

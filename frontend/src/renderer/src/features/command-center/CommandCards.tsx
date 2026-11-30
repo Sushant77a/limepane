@@ -5,6 +5,7 @@ import { PlaybackButtons } from '../desktop/PlaybackButtons'
 import type { useMediaControls } from '../desktop/useMediaControls'
 import { localDateKey } from '../workspace/localDate'
 import type { useTodoTasks } from '../workspace/useTodoTasks'
+import { SportsCard } from './SportsCard'
 import './command-cards.css'
 
 const shortDate = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' })
@@ -94,13 +95,14 @@ function PcStatusCard({ status, error }: { status: PcStatus | null; error: strin
   )
 }
 
-export function CommandCards({ todo, media, pc, onOpenTerminal, onOpenDsa, onOpenNotes }: {
+export function CommandCards({ todo, media, pc, onOpenTerminal, onOpenDsa, onOpenNotes, active }: {
   todo: ReturnType<typeof useTodoTasks>
   media: ReturnType<typeof useMediaControls>
   pc: { status: PcStatus | null; error: string }
   onOpenTerminal: () => void
   onOpenDsa: (launcher: HTMLButtonElement) => void
   onOpenNotes: () => void
+  active: boolean
 }) {
   return (
     <section className="jr-card-shelf" aria-label="Quick access">
@@ -122,6 +124,7 @@ export function CommandCards({ todo, media, pc, onOpenTerminal, onOpenDsa, onOpe
           </div>
         </section>
         <PcStatusCard {...pc} />
+        <SportsCard active={active} />
       </div>
     </section>
   )
