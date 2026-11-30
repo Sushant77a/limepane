@@ -17,6 +17,7 @@ export function binarySearch({ items, parameter }: Example): Trace {
     const found = value === target
     steps.push({
       title: found ? `Found ${target} at index ${mid}` : `Check the middle value ${value}`,
+      line: found ? 3 : direction === 'right' ? 4 : 5,
       detail: found
         ? `The middle value equals ${target}. Return index ${mid}.`
         : `${value} is ${value < target ? 'smaller' : 'larger'} than ${target}. In a sorted array, the target can only be to the ${direction} of index ${mid}.`,
@@ -32,6 +33,7 @@ export function binarySearch({ items, parameter }: Example): Trace {
   }
   steps.push({
     title: 'The target is absent',
+    line: 6,
     detail: 'The search range is empty. Return −1 to indicate that no index matched.',
     tiles: arrayTiles(values, () => 'muted'),
     facts: [['Target', String(target)], ['Result', '−1']],
@@ -54,6 +56,7 @@ export function twoSum({ items, parameter }: Example): Trace {
     ]
     steps.push({
       title: partner === undefined ? `Looking for ${needed}` : `Found a pair that sums to ${target}`,
+      line: partner === undefined ? 4 : 3,
       detail: partner === undefined
         ? `${target} − ${value} = ${needed}. The map has no ${needed} yet, so store ${value} at index ${index} and move on.`
         : `The map already contains ${needed} at index ${partner}. Return [${partner}, ${index}].`,
@@ -69,6 +72,7 @@ export function twoSum({ items, parameter }: Example): Trace {
   }
   steps.push({
     title: 'No pair found', detail: 'Every value was checked against the earlier values. No two distinct indices add up to the target.',
+    line: 5,
     tiles: arrayTiles(values, () => 'muted'), facts: [['Target', String(target)]],
   })
   return { steps }
@@ -90,6 +94,7 @@ export function bubbleSort({ items }: Example): Trace {
       const facts: Fact[] = [['Compared indices', `${index}, ${index + 1}`], ['Locked positions', String(values.length - end - 1)]]
       steps.push({
         title: `Compare ${first} and ${second}`,
+        line: 3,
         detail: first > second ? `${first} is larger and comes first. Swap these neighbors.` : 'These neighbors are already in order. Move one position to the right.',
         tiles: tiles(), facts,
       })
@@ -97,12 +102,13 @@ export function bubbleSort({ items }: Example): Trace {
         values[index] = second
         values[index + 1] = first
         swapped = true
-        steps.push({ title: `Move ${first} one place right`, detail: 'The larger value moves toward its final position.', tiles: tiles(), facts })
+        steps.push({ title: `Move ${first} one place right`, detail: 'The larger value moves toward its final position.', line: 4, tiles: tiles(), facts })
       }
     }
     if (!swapped) break
     steps.push({
       title: `${values[end]} is in its final position`,
+      line: 0,
       detail: 'This pass moved the largest remaining value to the end of the unsorted part. The next pass stops one position earlier.',
       tiles: arrayTiles(values, (position) => position >= end ? 'done' : 'idle'),
       facts: [['Locked positions', String(values.length - end)]],
@@ -110,6 +116,7 @@ export function bubbleSort({ items }: Example): Trace {
   }
   steps.push({
     title: 'The array is sorted', detail: 'Every value is less than or equal to the value after it.',
+    line: 6,
     tiles: arrayTiles(values, () => 'done'), facts: [['Result', `[${values.join(', ')}]`]],
   })
   return { steps }
@@ -134,6 +141,7 @@ export function slidingWindow({ items, parameter }: Example): Trace {
     }
     steps.push({
       title: start === 0 ? 'Add up the first window' : 'Slide the window one place right',
+      line: start === 0 ? 0 : 3,
       detail: start === 0
         ? `Add the first ${size} values. Keep this sum as the best so far.`
         : `Remove ${outgoing} from the old sum and add ${values[end]}. This gives the new sum using two operations.`,
@@ -146,6 +154,7 @@ export function slidingWindow({ items, parameter }: Example): Trace {
   }
   steps.push({
     title: `The maximum sum is ${best}`,
+    line: 5,
     detail: `The first best window starts at index ${bestStart} and contains ${size} ${size === 1 ? 'value' : 'values'}. Every possible window was checked.`,
     tiles: arrayTiles(values, (position) => position >= bestStart && position < bestStart + size ? 'done' : 'muted'),
     facts: [['Best sum', String(best)], ['Window starts at index', String(bestStart)]],

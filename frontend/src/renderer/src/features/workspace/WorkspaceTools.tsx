@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import { SquareTerminal } from 'lucide-react'
+import { Boxes, SquareTerminal } from 'lucide-react'
 import type { Pin } from '../../../../shared/workspaceTools'
-import { DsaLauncher } from '../dsa/DsaLauncher'
 import { FileFinder } from './FileFinder'
 import { PinnedActions } from './PinnedActions'
 import { QuickNotes } from './QuickNotes'
@@ -9,7 +8,10 @@ import { ScreenshotText } from './ScreenshotText'
 import { TodoList } from './TodoList'
 import './workspace.css'
 
-export function WorkspaceTools({ onFocusMode }: { onFocusMode: () => void }) {
+export function WorkspaceTools({ onFocusMode, onOpenDsa }: {
+  onFocusMode: () => void
+  onOpenDsa: (launcher: HTMLButtonElement) => void
+}) {
   const [pins, setPins] = useState<Pin[]>([])
   const [loadFailed, setLoadFailed] = useState(false)
   const [terminalFailed, setTerminalFailed] = useState(false)
@@ -52,7 +54,9 @@ export function WorkspaceTools({ onFocusMode }: { onFocusMode: () => void }) {
         <ScreenshotText />
         <TodoList />
         <QuickNotes />
-        <DsaLauncher />
+        <button type="button" onClick={(event) => onOpenDsa(event.currentTarget)}>
+          <Boxes aria-hidden="true" /> DSA Understander
+        </button>
         <button type="button" onClick={() => void openTerminal()}>
           <SquareTerminal aria-hidden="true" /> Terminal workspace
         </button>

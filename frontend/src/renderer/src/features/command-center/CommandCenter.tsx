@@ -23,7 +23,10 @@ const statusText: Record<PreviewState, string> = {
   speaking: 'Speaking (demo)',
 }
 
-export function CommandCenter() {
+export function CommandCenter({ hidden, onOpenDsa }: {
+  hidden: boolean
+  onOpenDsa: (launcher: HTMLButtonElement) => void
+}) {
   const [status, setStatus] = useState<PreviewState>('idle')
   const [command, setCommand] = useState('')
   const [reply, setReply] = useState('')
@@ -137,7 +140,7 @@ export function CommandCenter() {
   }
 
   return (
-    <main className="jr-app" data-state={status} aria-label="Jarvis Command Center">
+    <main className="jr-app" hidden={hidden} data-state={status} aria-label="Jarvis Command Center">
       <header className="jr-top">
         <div className="jr-brand">
           <span className="jr-logo"><Atom aria-hidden="true" /></span>
@@ -146,14 +149,14 @@ export function CommandCenter() {
         <WeatherClock />
         <div className="jr-top-actions">
           <span className="jr-demo"><span aria-hidden="true" />UI preview</span>
-          <QuickSummon onSubmit={runCommand} />
+          {!hidden && <QuickSummon onSubmit={runCommand} />}
           <ModelSettings
             preferences={preferences}
             primaryOffline={primaryOffline}
             onPreferencesChange={changePreferences}
             onPrimaryOfflineChange={setPrimaryOffline}
           />
-          <WindowControls />
+          {!hidden && <WindowControls />}
         </div>
       </header>
 
@@ -236,7 +239,7 @@ export function CommandCenter() {
             ))}
           </ol>
           <DesktopTools />
-          <WorkspaceTools onFocusMode={startFocusMode} />
+          <WorkspaceTools onFocusMode={startFocusMode} onOpenDsa={onOpenDsa} />
           <div className="jr-audio"><MicOff aria-hidden="true" />Microphone disconnected</div>
         </aside>
       </div>

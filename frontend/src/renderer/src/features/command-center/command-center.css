@@ -27,6 +27,7 @@
   font:400 clamp(14px, 1vw, 18px)/1.45 "Space Grotesk", system-ui, sans-serif;
 }
 .jr-app :is(h1,h2,p,ol) { margin:0; padding:0; }
+.jr-app[hidden] { display:none; }
 .jr-app svg { width:16px; height:16px; flex:none; }
 .jr-app button, .jr-app input { font:inherit; color:inherit; }
 .jr-app button {

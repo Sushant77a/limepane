@@ -8,12 +8,13 @@ export type Tile = {
   depth?: number
 }
 
-export type Edge = [from: string, to: string]
+export type Edge = [from: string, to: string, weight?: number]
 export type Fact = [label: string, value: string]
 
 export type Step = {
   title: string
   detail: string
+  line: number
   tiles: Tile[]
   facts: Fact[]
 }
