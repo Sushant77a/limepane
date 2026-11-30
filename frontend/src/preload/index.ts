@@ -1,5 +1,6 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import { desktopChannels, type DesktopControls } from '../shared/desktopControls'
+import { openCodeChannels, type OpenCodeApi } from '../shared/openCode'
 import { terminalChannels, type TerminalEvent, type TerminalWorkspaceApi } from '../shared/terminalWorkspace'
 import { windowControlChannel, type WindowControl } from '../shared/windowControls'
 import { workspaceChannels, type WorkspaceTools } from '../shared/workspaceTools'
@@ -15,6 +16,13 @@ const desktop: DesktopControls = {
 }
 
 contextBridge.exposeInMainWorld('jarvisDesktop', desktop)
+
+const openCode: OpenCodeApi = {
+  ask: (prompt) => ipcRenderer.invoke(openCodeChannels.ask, prompt),
+  stop: () => ipcRenderer.invoke(openCodeChannels.stop),
+}
+
+contextBridge.exposeInMainWorld('jarvisOpenCode', openCode)
 
 const workspace: WorkspaceTools = {
   chooseSearchFolder: () => ipcRenderer.invoke(workspaceChannels.chooseSearchFolder),

@@ -3,7 +3,7 @@ import { ArrowUp, Search } from 'lucide-react'
 import { AppDialog } from '../../components/AppDialog'
 import './preview.css'
 
-export function QuickSummon({ onSubmit }: { onSubmit: (command: string) => void }) {
+export function QuickSummon({ onSubmit, maxLength }: { onSubmit: (command: string) => void; maxLength: number }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const [command, setCommand] = useState('')
@@ -56,7 +56,7 @@ export function QuickSummon({ onSubmit }: { onSubmit: (command: string) => void 
             <input
               ref={input}
               placeholder="Type a command…"
-              maxLength={160}
+              maxLength={maxLength}
               required
               value={command}
               onChange={(event) => setCommand(event.target.value)}

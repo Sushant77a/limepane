@@ -3,6 +3,7 @@ import { app, BrowserWindow, ipcMain, shell } from 'electron'
 import { weatherAttributionUrl } from '../shared/weather'
 import { windowControlChannel } from '../shared/windowControls'
 import { registerDesktopControls } from './desktop/registerDesktopControls'
+import { registerOpenCode } from './desktop/registerOpenCode'
 import { registerTerminalWorkspace } from './desktop/registerTerminalWorkspace'
 import { registerWorkspaceTools } from './desktop/registerWorkspaceTools'
 
@@ -93,6 +94,7 @@ function openTerminalWindow() {
 
 void app.whenReady().then(() => {
   registerDesktopControls()
+  registerOpenCode((window) => window === commandCenter)
   registerTerminalWorkspace({ openWindow: openTerminalWindow, ownsWindow: (window) => window === terminalWindow })
   registerWorkspaceTools()
   ipcMain.on(windowControlChannel, (event, action: unknown) => {

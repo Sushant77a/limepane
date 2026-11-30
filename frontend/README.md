@@ -1,6 +1,6 @@
 # Jarvis
 
-Jarvis is a local desktop assistant built with Electron, React, TypeScript, and Vite. The Command Center uses scripted replies for its sample commands. Local Qwen and OpenCode CLI in Settings are preview selections.
+Jarvis is a local desktop assistant built with Electron, React, TypeScript, and Vite. The Command Center can send typed prompts through OpenCode CLI. The sample commands use scripted replies.
 
 ## Run it
 
@@ -18,6 +18,14 @@ Jarvis opens full screen. Press `Esc` to return to a window or `F11` to toggle f
 The Command Center’s bottom row shows the next two open tasks, media playback, shortcuts to Terminal, DSA Understander, and Quick Notes, and live CPU and memory usage. Check off tasks and control playback from the row or open the full tools in Activity.
 
 Use **Activity** in the title bar to show or hide the sidebar. Jarvis remembers your choice.
+
+## Chat through OpenCode
+
+Select **Settings → OpenCode CLI** and type a prompt in the Command Center or **Quick summon**. Jarvis uses your installed OpenCode V2 CLI and its configured model. Each prompt starts a fresh text-only session. **Stop** cancels an active request and **Retry** resends the last prompt. Use the OpenCode terminal to connect a provider or select another model if your current model reaches its usage limit.
+
+OpenCode runs in the desktop app’s main process. Its model provider receives the prompt you submit. The voice demo, example buttons, Local Qwen, and simulated failover still use scripted replies.
+
+## Activity tools
 
 Open **PC status** or **Media controls** in the Activity panel for live Linux desktop tools. PC status shows CPU, memory, home filesystem space, and battery when available. Media controls use WirePlumber (`wpctl`) for the default output and the session bus (`busctl`) for playback in apps that expose MPRIS.
 

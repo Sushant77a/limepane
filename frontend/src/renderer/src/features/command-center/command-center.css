@@ -177,6 +177,8 @@
 .jr-answer-label { display:flex; align-items:center; gap:6px; color:var(--accent-text); font-weight:600; font-size:12px; margin-bottom:3px; }
 .jr-answer-label svg { width:13px; height:13px; }
 .jr-response p { color:var(--ink); font-size:clamp(13px, .9vw, 17px); overflow-wrap:anywhere; white-space:pre-wrap; }
+.jr-live-reply { max-height:min(40dvh,24rem); overflow:auto; overscroll-behavior:contain; }
+.jr-live-reply:focus-visible { outline:2px solid var(--accent-text); outline-offset:2px; border-radius:3px; }
 .jr-activity {
   grid-area:activity; display:flex; flex-direction:column;
   padding:clamp(18px, 2dvh, 32px) clamp(15px, 1.4vw, 32px);

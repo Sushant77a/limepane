@@ -1,6 +1,6 @@
 # Jarvis backend roadmap
 
-Jarvis runs as an Electron desktop app with a local .NET backend. The next milestone is a real typed reply using Qwen on the other PC over Tailscale, with model status visible in the Command Center. The same command flow can then support OpenCode CLI, automatic failover, and voice input.
+Jarvis runs as an Electron desktop app with a local .NET backend. Electron handles typed chat through the installed OpenCode CLI. The next backend milestone is a real typed reply using Qwen on the other PC over Tailscale, with model status visible in the Command Center.
 
 ## Current API and desktop behavior
 
@@ -10,7 +10,8 @@ Jarvis runs as an Electron desktop app with a local .NET backend. The next miles
 | Liveness | `GET /health/live` returns HTTP 200, an `X-Trace-Id` header, and the response below. [Controller](../Jarvis.Presentation/Controllers/HealthController.cs). |
 | API errors | Presentation has shared handlers for exceptions and invalid request bodies. The response envelope contains `message`, `status`, `statusCode`, and `data`. [Error handlers](../Jarvis.Presentation/Errors). |
 | Startup and diagnostics | Serilog logs startup and correlated requests. Development hosts expose Swagger and OpenAPI, and local clients can scrape Prometheus metrics. The host validates CORS origins, trusted proxy networks, metrics networks, and rate limits at startup. [Configuration](../README.md#startup-and-diagnostics). |
-| Model settings | The desktop app saves the primary and secondary model choices. **Simulate primary outage** previews model status, switching, **Stop**, and **Retry** with simulated replies. |
+| Model settings | The desktop app saves the primary and secondary model choices. Selecting **OpenCode CLI** as the primary provider enables typed chat. **Simulate primary outage** previews failover. |
+| OpenCode typed chat | The Command Center and Quick summon send typed prompts to OpenCode V2 through Electron IPC. Jarvis starts a private, text-only session each time and displays the reply or provider error. **Stop** cancels the request and **Retry** resubmits it. [Desktop implementation](../../frontend/src/main/desktop/openCode.ts). |
 | Desktop feature previews | Quick summon works with **Ctrl+K** inside Jarvis. Focus mode, file questions, and editable memory have interactive UI previews. Memory notes are saved in local frontend storage. |
 | Clock and weather | Electron displays the desktop’s local time. The renderer fetches weather directly from Open-Meteo for the selected city. |
 | PC status and media | The Linux desktop app shows live CPU, memory, home filesystem, and battery readings under **Activity**. It controls the default audio output and playback in MPRIS-compatible apps. Both features run locally in Electron. |
@@ -34,7 +35,7 @@ Jarvis runs as an Electron desktop app with a local .NET backend. The next miles
 | --- | --- | --- |
 | Typed chat with Qwen over Tailscale | Next | A typed message in the Command Center reaches the .NET backend and returns a real Qwen reply. An unreachable host or missing model produces an error the desktop app can display. |
 | Model status and response controls | Next | The Command Center shows the model handling the request and whether it is connecting, ready, or unavailable. **Stop** cancels a live reply and **Retry** resubmits a failed message. |
-| OpenCode CLI provider | Planned | Selecting **OpenCode CLI** sends the message through the installed CLI using its configured model. Jarvis handles a missing executable, a failed run, and cancellation. |
+| OpenCode CLI provider | Implemented | Electron runs the installed OpenCode V2 CLI using its configured model. The desktop flow handles replies, missing executables, provider errors, and cancellation. |
 | Secondary model failover | Planned | Choose a primary and secondary model in Settings. If the primary becomes unavailable, Jarvis switches automatically and labels replies with the active model. See [Model failover](#model-failover). |
 | Quick summon | Planned | A global keyboard shortcut opens a compact command box while another app has focus. Submit a prompt through the same command flow as the main window. Verify the shortcut on Fedora KDE. |
 | Desktop commands | Planned | Typing “Open VS Code” launches it on the Jarvis PC. The Activity panel records whether it succeeded. Add a focus timer with a visible countdown. |
@@ -51,7 +52,7 @@ Jarvis runs as an Electron desktop app with a local .NET backend. The next miles
 2. Add a typed command endpoint in Presentation and a use case in Application. Pass the selected provider, message, and cancellation through the command flow. Handle provider timeouts with the existing response envelope and trace ID.
 3. Send typed input from Electron to the loopback backend. Display the real reply and model status in the Command Center and record the outcome in Activity. Verify a successful reply, an unreachable Qwen host, and cancellation through **Stop**.
 
-Add the OpenCode adapter through the same Application contract once the Qwen flow works. Use OpenCode’s non-interactive mode and confirm which model and permissions the local installation uses. [OpenCode CLI documentation](https://opencode.ai/docs/cli/).
+OpenCode already runs through Electron’s local CLI adapter. Keep the backend Qwen adapter independent of that process. [OpenCode CLI documentation](https://opencode.ai/docs/cli/).
 
 ## Model failover
 
@@ -63,10 +64,10 @@ If the primary drops mid-reply, mark the partial reply as interrupted and route 
 
 - **Presentation** owns HTTP routes, input validation, and response formatting.
 - **Application** coordinates commands, chooses the selected model provider, and defines interfaces for provider calls and local actions.
-- **Infrastructure** owns SQLite persistence for the to-do API and will implement the Qwen and OpenCode adapters. [SQLite uses for local applications](https://www.sqlite.org/whentouse.html).
+- **Infrastructure** owns SQLite persistence for the to-do API and will implement the Qwen adapter. [SQLite uses for local applications](https://www.sqlite.org/whentouse.html).
 - **Domain** owns rules that have meaning across requests, such as reminder timing and command outcomes.
 
-Treat a provider reply as text or a request for a named action. Validate the action and its arguments before Jarvis launches an app or changes calendar data. OpenCode receives prompts as process arguments or input values through its documented interface. Keep the executable and its allowed arguments under Jarvis’s control.
+Treat a provider reply as text or a request for a named action. Validate the action and its arguments before Jarvis launches an app or changes calendar data. The desktop OpenCode adapter sends prompts over stdin, accepts text replies, and disables tools for these sessions.
 
 ## Updating the roadmap
 

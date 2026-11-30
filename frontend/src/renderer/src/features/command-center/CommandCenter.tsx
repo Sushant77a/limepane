@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import { Activity, ArrowUp, Atom, FileText, ListChecks, Mic, MicOff, PanelRight, RotateCcw, Sparkles, Square, X, type LucideIcon } from 'lucide-react'
+import { maxOpenCodePromptLength, type OpenCodeReply } from '../../../../shared/openCode'
 import { DesktopTools } from '../desktop/DesktopTools'
 import { useDesktopStatus } from '../desktop/useDesktopStatus'
 import { useMediaControls } from '../desktop/useMediaControls'
 import { FileQuestion } from '../preview/FileQuestion'
 import { QuickSummon } from '../preview/QuickSummon'
 import { ModelSettings } from '../settings/ModelSettings'
-import { modelNames, readModelPreferences, saveModelPreferences, type ModelPreferences, type ModelProvider } from '../settings/modelPreferences'
+import { modelNames, readModelPreferences, saveModelPreferences, type ModelPreferences } from '../settings/modelPreferences'
 import { WeatherClock } from '../weather/WeatherClock'
 import { WorkspaceTools } from '../workspace/WorkspaceTools'
 import { useTodoTasks } from '../workspace/useTodoTasks'
@@ -19,6 +20,7 @@ import './command-center.css'
 type PreviewState = 'idle' | 'listening' | 'thinking' | 'speaking'
 type ActivityEntry = { title: string; Icon: LucideIcon; detail?: string }
 type PreviewRequest = { reply: string; entries: ActivityEntry[]; requiresModel?: boolean }
+type LastRequest = { kind: 'preview'; preview: PreviewRequest } | { kind: 'opencode'; prompt: string }
 
 const statusText: Record<PreviewState, string> = {
   idle: 'Standing by',
@@ -45,14 +47,15 @@ export function CommandCenter({ hidden, onOpenDsa }: {
   const [status, setStatus] = useState<PreviewState>('idle')
   const [command, setCommand] = useState('')
   const [reply, setReply] = useState('')
-  const [replyModel, setReplyModel] = useState<ModelProvider | null>(null)
-  const [lastRequest, setLastRequest] = useState<PreviewRequest | null>(null)
+  const [replySource, setReplySource] = useState<string | null>(null)
+  const [lastRequest, setLastRequest] = useState<LastRequest | null>(null)
   const [activity, setActivity] = useState<ActivityEntry[]>([sampleCommands[0], sampleCommands[3], sampleCommands[1]])
   const [preferences, setPreferences] = useState(readModelPreferences)
   const [primaryOffline, setPrimaryOffline] = useState(false)
   const [activityOpen, setActivityOpen] = useState(readActivityVisibility)
   const [orbGlow, setOrbGlow] = useState<{ id: number; color: string } | null>(null)
   const timeout = useRef<number | undefined>(undefined)
+  const openCodeRequest = useRef<{ prompt: string } | null>(null)
   const previousOrbColor = useRef<string | null>(null)
   const orbGlowId = useRef(0)
   const activityToggle = useRef<HTMLButtonElement>(null)
@@ -63,7 +66,10 @@ export function CommandCenter({ hidden, onOpenDsa }: {
   const media = useMediaControls(!hidden)
   const activeModel = primaryOffline ? preferences.secondary : preferences.primary
   const activeModelRef = useRef(activeModel)
-  const modelStatus = primaryOffline ? (activeModel ? 'Secondary preview' : 'Simulated outage') : 'Preview only'
+  const liveOpenCode = preferences.primary === 'opencode-cli' && !primaryOffline
+  const waitingForOpenCode = status === 'thinking' && lastRequest?.kind === 'opencode'
+  const modelStatus = primaryOffline ? (activeModel ? 'Secondary preview' : 'Simulated outage')
+    : liveOpenCode ? 'Typed chat' : 'Preview only'
 
   useEffect(() => () => window.clearTimeout(timeout.current), [])
   useEffect(() => { activeModelRef.current = activeModel }, [activeModel])
@@ -83,12 +89,26 @@ export function CommandCenter({ hidden, onOpenDsa }: {
     saveModelPreferences(next)
   }
 
-  function runPreview(request: PreviewRequest) {
-    window.clearTimeout(timeout.current)
-    setLastRequest(request)
-    setReply('')
-    setReplyModel(null)
+  function recordActivity(entries: ActivityEntry[]) {
+    setActivity((items) => [
+      ...entries,
+      ...items.filter((item) => !entries.some((entry) => entry.title === item.title)),
+    ].slice(0, 3))
+  }
 
+  function cancelOpenCode() {
+    if (!openCodeRequest.current) return false
+    openCodeRequest.current = null
+    void window.jarvisOpenCode?.stop().catch(() => undefined)
+    return true
+  }
+
+  function runPreview(request: PreviewRequest) {
+    cancelOpenCode()
+    window.clearTimeout(timeout.current)
+    setLastRequest({ kind: 'preview', preview: request })
+    setReply('')
+    setReplySource(null)
     setStatus('thinking')
     timeout.current = window.setTimeout(() => {
       const model = request.requiresModel ? activeModelRef.current : null
@@ -99,25 +119,55 @@ export function CommandCenter({ hidden, onOpenDsa }: {
       }
 
       setReply(request.reply)
-      setReplyModel(model)
-      const entries = request.entries.map((entry) => ({
+      setReplySource(model ? `${modelNames[model]} (preview)` : null)
+      recordActivity(request.entries.map((entry) => ({
         ...entry,
         detail: entry.detail ?? (model ? `Simulated · ${modelNames[model]}` : 'Simulated'),
-      }))
-      setActivity((items) => [
-        ...entries,
-        ...items.filter((item) => !entries.some((entry) => entry.title === item.title)),
-      ].slice(0, 3))
+      })))
       setStatus('speaking')
       timeout.current = window.setTimeout(() => setStatus('idle'), 950)
     }, 450)
   }
 
+  async function runOpenCode(prompt: string) {
+    if (openCodeRequest.current) return
+    window.clearTimeout(timeout.current)
+    const request = { prompt }
+    const api = window.jarvisOpenCode
+    openCodeRequest.current = request
+    setLastRequest({ kind: 'opencode', prompt })
+    setReply('')
+    setReplySource(null)
+    setStatus('thinking')
+    const result: OpenCodeReply = api
+      ? await api.ask(prompt).catch(() => ({ status: 'error', message: 'Jarvis couldn’t reach OpenCode. Retry the request.' }))
+      : { status: 'error', message: 'Open the Jarvis desktop app to send prompts through OpenCode.' }
+    if (openCodeRequest.current !== request) return
+    openCodeRequest.current = null
+    setStatus('idle')
+    if (result.status === 'cancelled') {
+      setReply('OpenCode reply stopped.')
+      return
+    }
+    setReplySource(modelNames['opencode-cli'])
+    setReply(result.status === 'success' ? result.text : result.message)
+    recordActivity([{ title: 'OpenCode reply', Icon: Sparkles, detail: result.status === 'success' ? 'Completed' : 'Failed' }])
+  }
+
+  function runExample(sample: (typeof sampleCommands)[number]) {
+    runPreview({ reply: sample.reply, entries: [sample], requiresModel: true })
+  }
+
   function runCommand(value: string) {
-    const normalized = value.trim().toLowerCase()
-    if (!normalized) return
+    const prompt = value.trim()
+    if (!prompt || openCodeRequest.current) return
 
     setCommand('')
+    if (liveOpenCode) {
+      void runOpenCode(prompt)
+      return
+    }
+    const normalized = prompt.toLowerCase()
     if (/\b(?:start )?focus mode\b/.test(normalized)) {
       startFocusMode()
       return
@@ -127,15 +177,13 @@ export function CommandCenter({ hidden, onOpenDsa }: {
       window.clearTimeout(timeout.current)
       setStatus('idle')
       setLastRequest(null)
-      setReplyModel(null)
-      setReply(`Live AI replies are unavailable in this build. ${modelNames[activeModel ?? preferences.primary]} is a preview selection. Try the example commands below.`)
+      setReplySource(null)
+      setReply(primaryOffline
+        ? 'Simulated outage is on. Turn it off and select OpenCode CLI in Settings to send a live prompt.'
+        : 'Local Qwen is a preview selection. Select OpenCode CLI in Settings for typed AI replies.')
       return
     }
-    runPreview({
-      reply: sample.reply,
-      entries: [sample],
-      requiresModel: true,
-    })
+    runExample(sample)
   }
 
   function startFocusMode() {
@@ -155,11 +203,12 @@ export function CommandCenter({ hidden, onOpenDsa }: {
     })
   }
 
-  function stopPreview() {
+  function stopReply() {
+    const live = cancelOpenCode()
     window.clearTimeout(timeout.current)
     setStatus('idle')
-    setReply('Preview stopped.')
-    setReplyModel(null)
+    setReply(live ? 'OpenCode reply stopped.' : 'Preview stopped.')
+    setReplySource(null)
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -168,6 +217,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
   }
 
   function tryMicrophone() {
+    if (openCodeRequest.current) return
     window.clearTimeout(timeout.current)
     if (status === 'listening') {
       setStatus('idle')
@@ -176,9 +226,9 @@ export function CommandCenter({ hidden, onOpenDsa }: {
     }
     setStatus('listening')
     setLastRequest(null)
-    setReplyModel(null)
+    setReplySource(null)
     setReply('Sample transcript: “Give me a daily briefing.”')
-    timeout.current = window.setTimeout(() => runCommand(sampleCommands[0].command), 1000)
+    timeout.current = window.setTimeout(() => runExample(sampleCommands[0]), 1000)
   }
 
   function activateOrb() {
@@ -208,7 +258,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
         <WeatherClock />
         <div className="jr-top-actions">
           <span className="jr-demo"><span aria-hidden="true" />UI preview</span>
-          {!hidden && <QuickSummon onSubmit={runCommand} />}
+          {!hidden && <QuickSummon onSubmit={runCommand} maxLength={liveOpenCode ? maxOpenCodePromptLength : 160} />}
           <button
             ref={activityToggle}
             type="button"
@@ -237,7 +287,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
           <div className="jr-command">
             <div className="jr-greeting">
               <div className="jr-status-strip">
-                <span className="jr-state" role="status"><b aria-hidden="true" />{statusText[status]}</span>
+                <span className="jr-state" role="status"><b aria-hidden="true" />{waitingForOpenCode ? 'Waiting for OpenCode' : statusText[status]}</span>
                 <span className="jr-model-status" data-offline={!activeModel} role="status" aria-label="Model status">
                   {modelNames[activeModel ?? preferences.primary]} · {modelStatus}
                 </span>
@@ -250,15 +300,19 @@ export function CommandCenter({ hidden, onOpenDsa }: {
                 <div className="jr-response">
                   <div className="jr-response-header">
                     <div className="jr-answer-label">
-                      <Sparkles aria-hidden="true" /> Jarvis{replyModel ? ` · ${modelNames[replyModel]} (preview)` : ''}
+                      <Sparkles aria-hidden="true" /> Jarvis{replySource ? ` · ${replySource}` : ''}
                     </div>
                     {lastRequest && status === 'idle' && (
-                      <button type="button" className="jr-retry" onClick={() => runPreview(lastRequest)}>
+                      <button type="button" className="jr-retry" onClick={() => {
+                        if (lastRequest.kind === 'opencode') void runOpenCode(lastRequest.prompt)
+                        else runPreview(lastRequest.preview)
+                      }}>
                         <RotateCcw aria-hidden="true" /> Retry
                       </button>
                     )}
                   </div>
-                  <p>{reply}</p>
+                  <p className={replySource === modelNames['opencode-cli'] ? 'jr-live-reply' : undefined}
+                    tabIndex={replySource === modelNames['opencode-cli'] ? 0 : undefined}>{reply}</p>
                 </div>
               )}
             </div>
@@ -273,24 +327,24 @@ export function CommandCenter({ hidden, onOpenDsa }: {
               </button>
               <input
                 aria-label="Command"
-                placeholder="Type a command…"
+                placeholder={liveOpenCode ? 'Ask OpenCode…' : 'Type a command…'}
                 autoComplete="off"
-                maxLength={160}
+                maxLength={liveOpenCode ? maxOpenCodePromptLength : 160}
                 value={command}
                 onChange={(event) => setCommand(event.target.value)}
               />
               {status === 'idle' ? (
                 <button type="submit" className="jr-send" aria-label="Send command"><ArrowUp aria-hidden="true" /></button>
               ) : (
-                <button type="button" className="jr-send" aria-label="Stop preview" title="Stop" onClick={stopPreview}>
+                <button type="button" className="jr-send" aria-label={waitingForOpenCode ? 'Stop OpenCode reply' : 'Stop preview'} title="Stop" onClick={stopReply}>
                   <Square aria-hidden="true" />
                 </button>
               )}
             </form>
             <div className="jr-quick" aria-label="Example commands">
-              {sampleCommands.filter(({ shortcut }) => shortcut).map(({ shortcut, command: example, Icon }) => (
-                <button key={example} type="button" onClick={() => runCommand(example)}>
-                  <Icon aria-hidden="true" /> {shortcut}
+              {sampleCommands.filter(({ shortcut }) => shortcut).map((sample) => (
+                <button key={sample.command} type="button" onClick={() => runExample(sample)}>
+                  <sample.Icon aria-hidden="true" /> {sample.shortcut}
                 </button>
               ))}
               <button type="button" onClick={startFocusMode}><ListChecks aria-hidden="true" /> Focus mode</button>

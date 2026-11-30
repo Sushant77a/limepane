@@ -11,7 +11,7 @@ const providers = [
   },
   {
     value: 'opencode-cli',
-    description: 'Preview a connection to the OpenCode CLI.',
+    description: 'Send typed prompts through your installed OpenCode V2 CLI.',
     Icon: SquareTerminal,
   },
 ] as const
@@ -101,7 +101,7 @@ export function ModelSettings({ preferences, primaryOffline, onPreferencesChange
             Simulate primary outage
           </label>
         </div>
-        <p className="jr-dialog-note">This build uses scripted replies. Model selection and failover are previews. Your choices are saved on this device.</p>
+        <p className="jr-dialog-note">OpenCode uses the model configured in its CLI. Qwen and simulated failover use scripted previews.</p>
       </dialog>
     </>
   )
