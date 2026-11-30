@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import { Activity, ArrowUp, Atom, FileText, ListChecks, Mic, MicOff, PanelRight, RotateCcw, Sparkles, Square, X, type LucideIcon } from 'lucide-react'
 import { DesktopTools } from '../desktop/DesktopTools'
 import { useDesktopStatus } from '../desktop/useDesktopStatus'
@@ -28,6 +28,7 @@ const statusText: Record<PreviewState, string> = {
 }
 
 const activityVisibilityKey = 'jarvis.activity-panel-open'
+const orbColors = ['#b8f25c', '#4adee9', '#508cff', '#9671ff', '#ee6ac3', '#fa8065', '#f4ba57']
 
 function readActivityVisibility() {
   try {
@@ -50,7 +51,10 @@ export function CommandCenter({ hidden, onOpenDsa }: {
   const [preferences, setPreferences] = useState(readModelPreferences)
   const [primaryOffline, setPrimaryOffline] = useState(false)
   const [activityOpen, setActivityOpen] = useState(readActivityVisibility)
+  const [orbGlow, setOrbGlow] = useState<{ id: number; color: string } | null>(null)
   const timeout = useRef<number | undefined>(undefined)
+  const previousOrbColor = useRef<string | null>(null)
+  const orbGlowId = useRef(0)
   const activityToggle = useRef<HTMLButtonElement>(null)
   const notesLauncher = useRef<HTMLButtonElement>(null)
   const terminalLauncher = useRef<HTMLButtonElement>(null)
@@ -169,8 +173,25 @@ export function CommandCenter({ hidden, onOpenDsa }: {
     timeout.current = window.setTimeout(() => runCommand(sampleCommands[0].command), 1000)
   }
 
+  function activateOrb() {
+    const choices = orbColors.filter((color) => color !== previousOrbColor.current)
+    const color = choices[Math.floor(Math.random() * choices.length)]
+    previousOrbColor.current = color
+    setOrbGlow({ id: ++orbGlowId.current, color })
+    tryMicrophone()
+  }
+
   return (
     <main className="jr-app jr-home-app" hidden={hidden} data-state={status} aria-label="Jarvis Command Center">
+      {orbGlow && (
+        <div
+          key={orbGlow.id}
+          className="jr-orb-glow"
+          aria-hidden="true"
+          style={{ '--orb-glow-color': orbGlow.color } as CSSProperties}
+          onAnimationEnd={() => setOrbGlow(null)}
+        />
+      )}
       <header className="jr-top">
         <div className="jr-brand">
           <span className="jr-logo"><Atom aria-hidden="true" /></span>
@@ -204,7 +225,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
 
       <div className="jr-layout" data-activity-open={activityOpen}>
         <section className="jr-stage" aria-label="Voice and text commands">
-          {!hidden && <VoiceOrb active={status !== 'idle'} listening={status === 'listening'} onActivate={tryMicrophone} />}
+          {!hidden && <VoiceOrb active={status !== 'idle'} listening={status === 'listening'} onActivate={activateOrb} />}
           <div className="jr-command">
             <div className="jr-greeting">
               <div className="jr-status-strip">

@@ -31,9 +31,33 @@
   --input:#252a2a;
   --orb:#eef2e9;
   --core-size:clamp(150px, min(28vw, 26dvh), 360px);
+  isolation:isolate;
   background:
     radial-gradient(ellipse at 36% 36%, #3c4a344a, transparent 56%),
     var(--bg);
+}
+.jr-orb-glow {
+  position:fixed; z-index:-1; inset:0 0 -15%; pointer-events:none;
+  background:
+    radial-gradient(ellipse 84% 97% at 49% 100%, color-mix(in srgb, var(--orb-glow-color) 62%, transparent), transparent 73%),
+    radial-gradient(ellipse 58% 74% at 18% 90%, color-mix(in srgb, var(--orb-glow-color) 38%, transparent), transparent 72%),
+    radial-gradient(ellipse 55% 94% at 91% 108%, color-mix(in srgb, var(--orb-glow-color) 49%, transparent), transparent 77%);
+  animation:jr-orb-glow-rise 1.65s cubic-bezier(.2,.62,.32,1) both;
+}
+.jr-orb-glow::after {
+  position:absolute; inset:0; content:"";
+  background:repeating-linear-gradient(156deg, transparent 0 4px, #ffffff0c 4px 5px, transparent 5px 9px);
+  mask-image:radial-gradient(ellipse 95% 84% at 49% 94%, #000 16%, transparent 70%);
+}
+@keyframes jr-orb-glow-rise {
+  0% { transform:translateY(55%); opacity:0; }
+  24% { opacity:.9; }
+  57% { transform:translateY(0); opacity:.88; }
+  100% { transform:translateY(-12%); opacity:0; }
+}
+@keyframes jr-orb-glow-fade {
+  0%, 100% { opacity:0; }
+  45% { opacity:.42; }
 }
 .jr-app :is(h1,h2,p,ol) { margin:0; padding:0; }
 .jr-app[hidden] { display:none; }
@@ -233,4 +257,5 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .jr-app .jr-wave span { animation:none !important; }
+  .jr-orb-glow { animation:jr-orb-glow-fade 480ms ease-in-out both; }
 }

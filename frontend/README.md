@@ -13,7 +13,7 @@ npm run dev
 
 Run `npm run typecheck` to check TypeScript. Use `npm run build` and then `npm start` to open the built app.
 
-Jarvis opens full screen. Press `Esc` to return to a window or `F11` to toggle full screen. Click the live orb to try the listening demo.
+Jarvis opens full screen. Press `Esc` to return to a window or `F11` to toggle full screen. Click the live orb to try the listening demo and see a rising glow in one of seven colors.
 
 The Command Center’s bottom row shows the next two open tasks, media playback, shortcuts to Terminal, DSA Understander, and Quick Notes, and live CPU and memory usage. Check off tasks and control playback from the row or open the full tools in Activity.
 
