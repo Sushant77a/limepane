@@ -1,6 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="../Jarvis.Application/Jarvis.Application.csproj" />
     <ProjectReference Include="../Jarvis.Domain/Jarvis.Domain.csproj" />
   </ItemGroup>

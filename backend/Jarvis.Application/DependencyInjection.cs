@@ -1,5 +1,6 @@
 using Jarvis.Application.Common.Extensions;
 using Jarvis.Application.Common.Settings;
+using Jarvis.Application.Todos;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -13,6 +14,7 @@ public static class DependencyInjection
         services.RegisterSettings<CorsSettings>(configuration, "Cors");
         services.RegisterSettings<MetricsSettings>(configuration, MetricsSettings.SectionName);
         services.RegisterSettings<RateLimitSettings>(configuration, RateLimitSettings.SectionName);
+        services.AddScoped<TodoService>();
 
         return services;
     }

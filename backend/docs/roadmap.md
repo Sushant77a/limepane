@@ -16,7 +16,7 @@ Jarvis runs as an Electron desktop app with a local .NET backend. The next miles
 | PC status and media | The Linux desktop app shows live CPU, memory, home filesystem, and battery readings under **Activity**. It controls the default audio output and playback in MPRIS-compatible apps. Both features run locally in Electron. |
 | File finder and pinned actions | Search visible names in the home directory or a selected folder. Open, reveal, or pin a result. Jarvis saves app, file, and folder pins and the optional focus preview pin in the Electron app profile. |
 | Screenshot to text | Capture a region with KDE Spectacle, paste a screenshot from the clipboard, or choose an image. Electron reads English text locally using the bundled OCR model and lets users edit or copy the result. |
-| To-do list | The desktop planner under **Activity** groups tasks by weekday and due date. Add, edit, complete, reopen, or delete tasks and filter by status. Jarvis saves tasks and dates in the local renderer profile. |
+| To-do list | The desktop planner under **Activity** groups tasks by weekday and due date. It currently saves tasks in Electron's local renderer profile. The .NET API provides SQLite-backed task creation, updates, completion, deletion, and repeatable import by ID. Wiring the planner to this API is still pending. [To-do API and database path](../README.md#sqlite-and-to-do-tasks). |
 | Terminal workspace | Electron opens a separate maximized window with collapsible, persistent groups and live terminal titles in the sidebar. Each group sets the start folder for its new shells, and shells from different groups can share a split view. Shells stay active when the terminal window closes and end when Jarvis quits. |
 
 ```json
@@ -63,7 +63,7 @@ If the primary drops mid-reply, mark the partial reply as interrupted and route 
 
 - **Presentation** owns HTTP routes, input validation, and response formatting.
 - **Application** coordinates commands, chooses the selected model provider, and defines interfaces for provider calls and local actions.
-- **Infrastructure** implements the Qwen and OpenCode adapters and will own SQLite persistence when saved activity is implemented. [SQLite uses for local applications](https://www.sqlite.org/whentouse.html).
+- **Infrastructure** owns SQLite persistence for the to-do API and will implement the Qwen and OpenCode adapters. [SQLite uses for local applications](https://www.sqlite.org/whentouse.html).
 - **Domain** owns rules that have meaning across requests, such as reminder timing and command outcomes.
 
 Treat a provider reply as text or a request for a named action. Validate the action and its arguments before Jarvis launches an app or changes calendar data. OpenCode receives prompts as process arguments or input values through its documented interface. Keep the executable and its allowed arguments under Jarvis’s control.

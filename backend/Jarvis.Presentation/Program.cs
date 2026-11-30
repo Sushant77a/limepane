@@ -1,6 +1,7 @@
 using System.Net;
 using Jarvis.Application;
 using Jarvis.Application.Common.Settings;
+using Jarvis.Infrastructure;
 using Jarvis.Presentation.Errors;
 using Jarvis.Presentation.Logging;
 using Jarvis.Presentation.RateLimiting;
@@ -61,6 +62,7 @@ try
             .AddPrometheusExporter());
 
     builder.Services.AddApplication(builder.Configuration);
+    builder.Services.AddInfrastructure(builder.Configuration);
     builder.Services.AddAuthorization();
 
     builder.Services.AddCors();
