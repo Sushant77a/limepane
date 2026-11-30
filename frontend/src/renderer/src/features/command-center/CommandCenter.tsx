@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Activity, ArrowUp, Atom, FileText, ListChecks, Mic, MicOff, RotateCcw, Sparkles, Square, type LucideIcon } from 'lucide-react'
 import { DesktopTools } from '../desktop/DesktopTools'
 import { FileQuestion } from '../preview/FileQuestion'
-import { Memory } from '../preview/Memory'
 import { QuickSummon } from '../preview/QuickSummon'
 import { ModelSettings } from '../settings/ModelSettings'
 import { modelNames, readModelPreferences, saveModelPreferences, type ModelPreferences, type ModelProvider } from '../settings/modelPreferences'
@@ -222,7 +221,6 @@ export function CommandCenter() {
               ))}
               <button type="button" onClick={startFocusMode}><ListChecks aria-hidden="true" /> Focus mode</button>
               <FileQuestion onAsk={previewFileQuestion} />
-              <Memory />
             </div>
           </div>
         </section>

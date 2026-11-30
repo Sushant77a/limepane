@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { CalendarDays, ListTodo, Pencil, Plus, Trash2 } from 'lucide-react'
 import { AppDialog } from '../../components/AppDialog'
+import { isDateKey, localDateKey } from './localDate'
 import './todo-list.css'
 
 type Task = { id: string; title: string; done: boolean; dueDate: string }
@@ -9,17 +10,6 @@ const storageKey = 'jarvis.todo-list'
 const filters = ['All', 'Open', 'Completed'] as const
 const weekday = new Intl.DateTimeFormat(undefined, { weekday: 'long' })
 const shortDate = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
-
-function localDateKey(date: Date) {
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${String(date.getFullYear()).padStart(4, '0')}-${month}-${day}`
-}
-
-function isDateKey(value: unknown): value is string {
-  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
-  return localDateKey(new Date(`${value}T12:00:00`)) === value
-}
 
 function readTasks(): Task[] {
   try {

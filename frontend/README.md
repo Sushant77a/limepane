@@ -23,6 +23,8 @@ Use **Find files** to search visible file and folder names in your home director
 
 Open **To-do list** under Activity to plan tasks by weekday and due date. New tasks default to today. Choose another date or leave the task undated, and filter the list by open or completed tasks. Jarvis saves the list in the local app profile.
 
+Open **Quick Notes** under Activity to jot down a note. New notes start with today’s date. Search saved notes by text or date, and press `Ctrl+Enter` in the editor to save. Jarvis saves notes in the local app profile.
+
 Open **Terminal workspace** under Activity to launch a separate maximized window. The left sidebar organizes shell sessions in named groups. Create a group and pick its start folder, then select it before opening a terminal. Group names and folders are saved in the local app profile. Changing a group's folder applies to new shells. You can show shells from different groups in the two split panes. Use `Ctrl+Shift+T` to open a terminal, `Ctrl+Shift+W` to close the active terminal, and `Ctrl+Shift+C` or `Ctrl+Shift+V` to copy or paste. Closing the terminal window keeps its sessions running until you quit Jarvis.
 
 Use the arrow beside a group to expand or collapse its shell list. The sidebar follows titles published by running terminal apps and uses a numbered shell label when a title is absent or cleared. In Codex, use `/rename` to name the chat and `/title` to include the thread name in the terminal title. In Claude Code, use `claude --name "Fix login"` to set a session name.
@@ -46,7 +48,7 @@ src/
         command-center/                Command Center screen, orb, and sample commands
         desktop/                       PC status and media controls
         terminal/                      Dedicated terminal window, shell sidebar, and split panes
-        workspace/                     File finder, pinned actions, screenshot OCR, and to-do list
+        workspace/                     File finder, pinned actions, screenshot OCR, to-do list, and notes
       styles/                          Shared base styles
 prototype/local-web/                   Earlier browser-first draft
 ```

@@ -48,8 +48,7 @@
   font-weight: 600;
 }
 
-.jr-preview-actions,
-.jr-memory-actions {
+.jr-preview-actions {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
@@ -60,38 +59,6 @@
   background: color-mix(in srgb, var(--orb) 5%, transparent);
   border: 1px dashed var(--glass-edge);
   border-radius: 8px;
-}
-
-.jr-memory-list {
-  display: grid;
-  gap: 8px;
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.jr-memory-list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  gap: 12px;
-  padding: 10px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
-
-.jr-memory-list p {
-  min-width: 0;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-
-.jr-app .jr-memory-actions button {
-  width: 34px;
-  min-height: 34px;
-  padding: 0;
 }
 
 @media (max-width: 1000px) {

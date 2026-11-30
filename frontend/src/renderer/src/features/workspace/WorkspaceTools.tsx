@@ -3,6 +3,7 @@ import { SquareTerminal } from 'lucide-react'
 import type { Pin } from '../../../../shared/workspaceTools'
 import { FileFinder } from './FileFinder'
 import { PinnedActions } from './PinnedActions'
+import { QuickNotes } from './QuickNotes'
 import { ScreenshotText } from './ScreenshotText'
 import { TodoList } from './TodoList'
 import './workspace.css'
@@ -49,6 +50,7 @@ export function WorkspaceTools({ onFocusMode }: { onFocusMode: () => void }) {
         <FileFinder onPinsChange={updatePins} />
         <ScreenshotText />
         <TodoList />
+        <QuickNotes />
         <button type="button" onClick={() => void openTerminal()}>
           <SquareTerminal aria-hidden="true" /> Terminal workspace
         </button>
