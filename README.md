@@ -44,7 +44,12 @@ The API listens locally at `http://127.0.0.1:5189`. Check it with `curl http://1
 
 ## License
 
-You may use, fork, modify, and share the Jarvis project code at no cost for noncommercial purposes. Commercial use requires separate permission. When sharing copies, include the terms or their official URL and any required notices. [PolyForm Noncommercial License 1.0.0](LICENSE.md)
+You may use, fork, modify, and share Jarvis's original project code at no cost for noncommercial purposes. Commercial use requires separate permission. When sharing copies, include the terms or their official URL and any required notices. [PolyForm Noncommercial License 1.0.0](LICENSE.md)
+
+Third-party components retain their upstream licenses. External data services have their own terms.
+
+- Weather data comes from Open-Meteo under CC BY 4.0. Jarvis rounds temperatures and uses GeoNames location data via Open-Meteo. The free Open-Meteo API is for noncommercial use. [Weather data license](https://open-meteo.com/en/licence) · [API terms](https://open-meteo.com/en/terms) · [GeoNames](https://www.geonames.org/)
+- Formula 1 schedule data comes from Jolpica-F1 under CC BY-NC-SA 4.0. Cricket data comes from CricAPI, which requires your own API key. [Jolpica-F1 terms](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md) · [CricAPI terms](https://cricketdata.org/terms-of-use/)
 
 ## Contact
 
