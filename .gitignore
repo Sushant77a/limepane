@@ -13,3 +13,5 @@ backend/Jarvis.Presentation/Logs/
 !.env.example
 appsettings.Local.json
 appsettings.*.local.json
+/AGENTS.md
+/CLAUDE.md
