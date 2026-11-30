@@ -1,0 +1,151 @@
+.jr-focus-card {
+  --focus-accent: #8be6ae;
+  --accent-text: var(--focus-accent);
+}
+
+.jr-focus-card-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.jr-app .jr-focus-card-clock,
+.jr-app .jr-focus-card-action {
+  min-height: 27px;
+  padding: 0;
+}
+
+.jr-app .jr-focus-card-clock {
+  background: transparent;
+  border-color: transparent;
+  font: 500 clamp(15px, 1.3vw, 21px)/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.jr-app .jr-focus-card-clock:hover {
+  color: var(--focus-accent);
+}
+
+.jr-app .jr-focus-card-action {
+  flex: none;
+  width: 27px;
+  color: var(--focus-accent);
+  border-color: #8be6ae55;
+  background: #8be6ae16;
+}
+
+.jr-focus-card-action svg {
+  width: 13px;
+  height: 13px;
+}
+
+.jr-focus-card[data-status="running"] .jr-focus-card-clock,
+.jr-focus-card[data-status="complete"] .jr-focus-card-status {
+  color: var(--focus-accent);
+}
+
+.jr-app .jr-focus-card-status {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.jr-focus-card-progress,
+.jr-focus-display progress {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin-top: 4px;
+  overflow: hidden;
+  color: var(--focus-accent);
+  border: 0;
+  border-radius: 4px;
+  background: #ffffff20;
+  accent-color: var(--focus-accent);
+  appearance: none;
+}
+
+.jr-focus-card-progress::-webkit-progress-bar,
+.jr-focus-display progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.jr-focus-card-progress::-webkit-progress-value,
+.jr-focus-display progress::-webkit-progress-value {
+  border-radius: inherit;
+  background: var(--focus-accent);
+}
+
+.jr-app .jr-focus-dialog {
+  --focus-accent: var(--feature-accent);
+  width: min(410px, calc(100vw - 32px));
+}
+
+.jr-focus-display {
+  display: grid;
+  justify-items: center;
+  padding: 24px 0 20px;
+}
+
+.jr-focus-state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.jr-app .jr-focus-clock {
+  margin: 6px 0 12px;
+  font: 500 clamp(38px, 12vw, 66px)/1.15 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.jr-focus-display progress {
+  width: min(210px, 100%);
+  height: 4px;
+}
+
+.jr-focus-duration {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.jr-focus-duration-controls,
+.jr-focus-presets,
+.jr-focus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.jr-focus-duration-controls {
+  margin-top: 6px;
+}
+
+.jr-focus-duration input {
+  width: 68px;
+  min-height: 36px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--input);
+}
+
+.jr-focus-presets button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.jr-focus-actions {
+  justify-content: flex-end;
+}
+
+.jr-app .jr-focus-primary {
+  min-width: 90px;
+  color: var(--accent-ink);
+  background: var(--accent);
+}

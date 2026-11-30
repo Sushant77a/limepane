@@ -1,9 +1,13 @@
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
-import { Activity, ArrowUp, Atom, FileText, History, ListChecks, Mic, MicOff, PanelRight, RotateCcw, SlidersHorizontal, Sparkles, Square, X, type LucideIcon } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
+import { Activity, ArrowUp, Atom, FileText, History, Mic, MicOff, PanelRight, RotateCcw, SlidersHorizontal, Sparkles, Square, Timer, X, type LucideIcon } from 'lucide-react'
+import { defaultFocusMinutes, isFocusDuration, maxFocusMinutes, type FocusTimerState } from '../../../../shared/focusTimer'
 import { maxOpenCodePromptLength, type OpenCodeReply } from '../../../../shared/openCode'
 import { DesktopTools } from '../desktop/DesktopTools'
 import { useDesktopStatus } from '../desktop/useDesktopStatus'
 import { useMediaControls } from '../desktop/useMediaControls'
+import { readFocusCommand } from '../focus/focusCommands'
+import { FocusTime } from '../focus/FocusTime'
+import { useFocusTimer } from '../focus/useFocusTimer'
 import { FileQuestion } from '../preview/FileQuestion'
 import { QuickSummon } from '../preview/QuickSummon'
 import { ModelSettings } from '../settings/ModelSettings'
@@ -50,7 +54,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
   const [reply, setReply] = useState('')
   const [replySource, setReplySource] = useState<string | null>(null)
   const [lastRequest, setLastRequest] = useState<LastRequest | null>(null)
-  const [activity, setActivity] = useState<ActivityEntry[]>([sampleCommands[0], sampleCommands[3], sampleCommands[1]])
+  const [activity, setActivity] = useState<ActivityEntry[]>([sampleCommands[0], sampleCommands[2]])
   const [preferences, setPreferences] = useState(readModelPreferences)
   const [primaryOffline, setPrimaryOffline] = useState(false)
   const [activityOpen, setActivityOpen] = useState(readActivityVisibility)
@@ -62,6 +66,9 @@ export function CommandCenter({ hidden, onOpenDsa }: {
   const activityToggle = useRef<HTMLButtonElement>(null)
   const notesLauncher = useRef<HTMLButtonElement>(null)
   const terminalLauncher = useRef<HTMLButtonElement>(null)
+  const focusDialog = useRef<HTMLDialogElement>(null)
+  const previousFocusStatus = useRef<FocusTimerState['status']>(undefined)
+  const focusTimer = useFocusTimer()
   const todo = useTodoTasks()
   const pc = useDesktopStatus(!hidden, window.jarvisDesktop?.pcStatus)
   const media = useMediaControls(!hidden)
@@ -90,11 +97,31 @@ export function CommandCenter({ hidden, onOpenDsa }: {
     saveModelPreferences(next)
   }
 
-  function recordActivity(entries: ActivityEntry[]) {
+  const recordActivity = useCallback((entries: ActivityEntry[]) => {
     setActivity((items) => [
       ...entries,
       ...items.filter((item) => !entries.some((entry) => entry.title === item.title)),
     ].slice(0, 3))
+  }, [])
+
+  const focusState = focusTimer.state
+  useEffect(() => {
+    if (!focusState) return
+    const previous = previousFocusStatus.current
+    const { status, minutes } = focusState
+    previousFocusStatus.current = status
+    if (status === 'ready' && !previous) return
+    const details = {
+      ready: 'Timer reset',
+      running: previous === 'paused' ? 'Timer resumed' : `${minutes}-minute session started`,
+      paused: 'Timer paused',
+      complete: `${minutes}-minute session completed`,
+    }
+    recordActivity([{ title: 'Focus Time', Icon: Timer, detail: details[status] }])
+  }, [focusState, recordActivity])
+
+  function openFocusTimer() {
+    focusDialog.current?.showModal()
   }
 
   function cancelOpenCode() {
@@ -164,15 +191,16 @@ export function CommandCenter({ hidden, onOpenDsa }: {
     if (!prompt || openCodeRequest.current) return
 
     setCommand('')
+    const focusCommand = readFocusCommand(prompt)
+    if (focusCommand) {
+      void runFocusCommand(focusCommand)
+      return
+    }
     if (liveOpenCode) {
       void runOpenCode(prompt)
       return
     }
     const normalized = prompt.toLowerCase()
-    if (/\b(?:start )?focus mode\b/.test(normalized)) {
-      startFocusMode()
-      return
-    }
     const sample = sampleCommands.find(({ match }) => match.test(normalized))
     if (!sample) {
       window.clearTimeout(timeout.current)
@@ -187,14 +215,41 @@ export function CommandCenter({ hidden, onOpenDsa }: {
     runExample(sample)
   }
 
-  function startFocusMode() {
-    runPreview({
-      reply: 'Focus mode preview completed. Activity shows each step.',
-      entries: [
-        { ...sampleCommands[3], detail: 'Focus mode · App launch simulated' },
-        { ...sampleCommands[1], detail: 'Focus mode · 25-minute timer simulated' },
-      ],
-    })
+  async function runFocusCommand(command: NonNullable<ReturnType<typeof readFocusCommand>>) {
+    window.clearTimeout(timeout.current)
+    setStatus('idle')
+    setLastRequest(null)
+    setReplySource(null)
+    setReply('')
+    if (command.type === 'open') {
+      openFocusTimer()
+      return
+    }
+    const action = command.type === 'start-default'
+      ? { type: 'start' as const, minutes: focusState?.minutes ?? defaultFocusMinutes }
+      : command
+    if (action.type === 'start' && !isFocusDuration(action.minutes)) {
+      setReply(`Choose a focus duration from 1 to ${maxFocusMinutes} minutes.`)
+      return
+    }
+    const next = await focusTimer.apply(action)
+    if (!next) {
+      openFocusTimer()
+      return
+    }
+    if (action.type === 'start') {
+      if (next.status === 'paused') setReply('A focus session is paused. Resume or reset it first.')
+      else if (focusState?.status === 'running' && next.status === 'running' && focusState.endsAt === next.endsAt) {
+        setReply('A focus session is already running.')
+      } else setReply(`Started a ${next.minutes}-minute focus session.`)
+    } else if (action.type === 'pause') {
+      setReply(next.status === 'paused' ? 'Focus timer paused.' : 'There’s no running focus session to pause.')
+    } else if (action.type === 'resume') {
+      setReply(focusState?.status === 'paused' && next.status === 'running'
+        ? 'Focus timer resumed.' : 'There’s no paused focus session to resume.')
+    } else {
+      setReply('Focus timer reset.')
+    }
   }
 
   function previewFileQuestion(filename: string, question: string) {
@@ -348,13 +403,13 @@ export function CommandCenter({ hidden, onOpenDsa }: {
                   <sample.Icon aria-hidden="true" /> {sample.shortcut}
                 </button>
               ))}
-              <button type="button" onClick={startFocusMode}><ListChecks aria-hidden="true" /> Focus mode</button>
               <FileQuestion onAsk={previewFileQuestion} />
             </div>
           </div>
         </section>
 
         <CommandCards todo={todo} pc={pc} media={media} onOpenDsa={onOpenDsa} active={!hidden}
+          focusTime={<FocusTime timer={focusTimer} dialog={focusDialog} />}
           onOpenTerminal={() => terminalLauncher.current?.click()}
           onOpenNotes={() => notesLauncher.current?.click()} />
 
@@ -381,7 +436,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
           <ActivityGroup title="System & media" icon={SlidersHorizontal} tone="sky">
             <DesktopTools pc={pc} media={media} />
           </ActivityGroup>
-          <WorkspaceTools onFocusMode={startFocusMode} onOpenDsa={onOpenDsa} todo={todo}
+          <WorkspaceTools onOpenFocusTimer={openFocusTimer} onOpenDsa={onOpenDsa} todo={todo}
             notesLauncher={notesLauncher} terminalLauncher={terminalLauncher} />
           <div className="jr-audio"><MicOff aria-hidden="true" />Microphone disconnected</div>
         </aside>

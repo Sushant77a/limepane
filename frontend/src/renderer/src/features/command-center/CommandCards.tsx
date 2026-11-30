@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { CodeXml, Cpu, MemoryStick, Music2, NotebookPen, SquareTerminal } from 'lucide-react'
 import { usagePercent, type PcStatus } from '../../../../shared/desktopControls'
 import { PlaybackButtons } from '../desktop/PlaybackButtons'
@@ -95,13 +95,14 @@ function PcStatusCard({ status, error }: { status: PcStatus | null; error: strin
   )
 }
 
-export function CommandCards({ todo, media, pc, onOpenTerminal, onOpenDsa, onOpenNotes, active }: {
+export function CommandCards({ todo, media, pc, onOpenTerminal, onOpenDsa, onOpenNotes, focusTime, active }: {
   todo: ReturnType<typeof useTodoTasks>
   media: ReturnType<typeof useMediaControls>
   pc: { status: PcStatus | null; error: string }
   onOpenTerminal: () => void
   onOpenDsa: (launcher: HTMLButtonElement) => void
   onOpenNotes: () => void
+  focusTime: ReactNode
   active: boolean
 }) {
   return (
@@ -125,6 +126,7 @@ export function CommandCards({ todo, media, pc, onOpenTerminal, onOpenDsa, onOpe
         </section>
         <PcStatusCard {...pc} />
         <SportsCard active={active} />
+        {focusTime}
       </div>
     </section>
   )

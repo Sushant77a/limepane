@@ -1,21 +1,13 @@
-import { CalendarPlus, Sun, Terminal, Timer } from 'lucide-react'
+import { CalendarPlus, Sun, Terminal } from 'lucide-react'
 
 export const sampleCommands = [
   {
     title: 'Daily briefing',
     shortcut: 'Briefing',
     command: 'Give me a daily briefing',
-    reply: 'You have a project check-in at 11:00 AM and focus time at 2:30 PM.',
+    reply: 'You have a project check-in at 11:00 AM.',
     match: /\bbriefing\b/,
     Icon: Sun,
-  },
-  {
-    title: 'Focus timer',
-    shortcut: 'Focus timer',
-    command: 'Set a 25-minute timer',
-    reply: 'A focus timer would start here.',
-    match: /\btimer\b/,
-    Icon: Timer,
   },
   {
     title: 'Calendar',

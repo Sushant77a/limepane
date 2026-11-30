@@ -29,7 +29,9 @@ async function readPins(): Promise<StoredPin[]> {
   })
   const pins: unknown = JSON.parse(raw)
   if (!Array.isArray(pins) || !pins.every(isStoredPin)) throw new Error('Could not read pinned actions.')
-  return pins
+  return pins.map((pin) => pin.kind === 'routine' && pin.target === 'focus-preview'
+    ? { ...pin, target: 'focus-time', name: 'Focus Time' }
+    : pin)
 }
 
 function publicPins(pins: StoredPin[]): Pin[] {
@@ -74,7 +76,7 @@ export function pinLocation(kind: 'file' | 'folder', path: string) {
 }
 
 export function pinRoutine() {
-  return addPin({ kind: 'routine', target: 'focus-preview', name: 'Focus mode (preview)' })
+  return addPin({ kind: 'routine', target: 'focus-time', name: 'Focus Time' })
 }
 
 export function removePin(id: string) {

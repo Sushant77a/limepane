@@ -1,14 +1,14 @@
 import { useRef, useState } from 'react'
-import { AppWindow, File, Folder, ListChecks, Pin as PinIcon, Plus, X } from 'lucide-react'
+import { AppWindow, File, Folder, Pin as PinIcon, Plus, Timer, X } from 'lucide-react'
 import type { NewPin, Pin, PinnableApp } from '../../../../shared/workspaceTools'
 import { AppDialog } from '../../components/AppDialog'
 
-const pinIcons = { app: AppWindow, file: File, folder: Folder, routine: ListChecks }
+const pinIcons = { app: AppWindow, file: File, folder: Folder, routine: Timer }
 const visiblePins = 3
 
-type Props = { pins: Pin[]; onChange: (pins: Pin[]) => void; onFocusMode: () => void }
+type Props = { pins: Pin[]; onChange: (pins: Pin[]) => void; onOpenFocusTimer: () => void }
 
-export function PinnedActions({ pins, onChange, onFocusMode }: Props) {
+export function PinnedActions({ pins, onChange, onOpenFocusTimer }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [apps, setApps] = useState<PinnableApp[] | null>(null)
   const [appId, setAppId] = useState('')
@@ -44,7 +44,7 @@ export function PinnedActions({ pins, onChange, onFocusMode }: Props) {
     setStatus('')
     if (pin.kind === 'routine') {
       dialog.current?.close()
-      onFocusMode()
+      onOpenFocusTimer()
       return
     }
     setBusy(true)
@@ -86,7 +86,7 @@ export function PinnedActions({ pins, onChange, onFocusMode }: Props) {
               <div className="jr-pin-types">
                 <button type="button" disabled={busy} onClick={() => add({ kind: 'folder' })}><Folder aria-hidden="true" /> Pin folder</button>
                 <button type="button" disabled={busy} onClick={() => add({ kind: 'file' })}><File aria-hidden="true" /> Pin file</button>
-                <button type="button" disabled={busy} onClick={() => add({ kind: 'routine' })}><ListChecks aria-hidden="true" /> Pin focus preview</button>
+                <button type="button" disabled={busy} onClick={() => add({ kind: 'routine' })}><Timer aria-hidden="true" /> Pin Focus Time</button>
               </div>
               <form className="jr-app-picker" onSubmit={(event) => {
                 event.preventDefault()

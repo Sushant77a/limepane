@@ -10,8 +10,8 @@ import { TodoList } from './TodoList'
 import type { useTodoTasks } from './useTodoTasks'
 import './workspace.css'
 
-export function WorkspaceTools({ onFocusMode, onOpenDsa, todo, notesLauncher, terminalLauncher }: {
-  onFocusMode: () => void
+export function WorkspaceTools({ onOpenFocusTimer, onOpenDsa, todo, notesLauncher, terminalLauncher }: {
+  onOpenFocusTimer: () => void
   onOpenDsa: (launcher: HTMLButtonElement) => void
   todo: ReturnType<typeof useTodoTasks>
   notesLauncher: Ref<HTMLButtonElement>
@@ -69,7 +69,7 @@ export function WorkspaceTools({ onFocusMode, onOpenDsa, todo, notesLauncher, te
           {terminalFailed && <p className="jr-workspace-note" role="status">Couldn’t open the terminal window.</p>}
         </div>
       </ActivityGroup>
-      <PinnedActions pins={pins} onChange={updatePins} onFocusMode={onFocusMode} />
+      <PinnedActions pins={pins} onChange={updatePins} onOpenFocusTimer={onOpenFocusTimer} />
       {loadFailed && <p className="jr-workspace-note" role="status">Couldn’t load saved pins.</p>}
     </>
   )
