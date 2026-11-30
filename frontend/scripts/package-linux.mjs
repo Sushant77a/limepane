@@ -48,6 +48,10 @@ try {
   for (const path of runtimeModules) {
     await cp(path, join(app, relative(root, path)), { recursive: true })
   }
+  const licenses = join(staging, 'third-party-licenses')
+  await cp(join(root, '..', 'LICENSE.md'), join(staging, `LICENSE-${name.toUpperCase()}.md`))
+  await cp(join(root, 'licenses'), licenses, { recursive: true })
+  await rename(join(app, 'out', 'renderer', 'LICENSE.renderer.md'), join(licenses, 'renderer.md'))
   await rm(output, { recursive: true, force: true })
   await rename(staging, output)
   console.log(`Packaged ${productName} at ${join(output, name)}`)

@@ -53,7 +53,7 @@ On the Cricket tab, choose **Add key** and paste your own [CricAPI key](https://
 
 ## Package for Linux
 
-Run `npm run package:linux` on Linux to build a launchable bundle under `release/`. Open the `limepane` executable inside `Limepane-linux-<architecture>`. Keep the files in that directory together when moving the app.
+Run `npm run package:linux` on Linux to build a launchable bundle under `release/`. Open the `limepane` executable inside `Limepane-linux-<architecture>`. Keep the files in that directory together when moving or sharing the app. The bundle includes the project license in `LICENSE-LIMEPANE.md` and an index of upstream notices in `third-party-licenses/README.md`.
 
 ## Command Center design previews
 
