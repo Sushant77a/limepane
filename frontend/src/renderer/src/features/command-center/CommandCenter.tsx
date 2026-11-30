@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Activity, ArrowUp, Atom, FileText, ListChecks, Mic, MicOff, RotateCcw, Sparkles, Square, type LucideIcon } from 'lucide-react'
+import { Activity, ArrowUp, Atom, FileText, ListChecks, Mic, MicOff, PanelRight, RotateCcw, Sparkles, Square, X, type LucideIcon } from 'lucide-react'
 import { DesktopTools } from '../desktop/DesktopTools'
 import { useDesktopStatus } from '../desktop/useDesktopStatus'
 import { useMediaControls } from '../desktop/useMediaControls'
@@ -27,6 +27,16 @@ const statusText: Record<PreviewState, string> = {
   speaking: 'Speaking (demo)',
 }
 
+const activityVisibilityKey = 'jarvis.activity-panel-open'
+
+function readActivityVisibility() {
+  try {
+    return localStorage.getItem(activityVisibilityKey) !== 'false'
+  } catch {
+    return true
+  }
+}
+
 export function CommandCenter({ hidden, onOpenDsa }: {
   hidden: boolean
   onOpenDsa: (launcher: HTMLButtonElement) => void
@@ -39,7 +49,9 @@ export function CommandCenter({ hidden, onOpenDsa }: {
   const [activity, setActivity] = useState<ActivityEntry[]>([sampleCommands[0], sampleCommands[3], sampleCommands[1]])
   const [preferences, setPreferences] = useState(readModelPreferences)
   const [primaryOffline, setPrimaryOffline] = useState(false)
+  const [activityOpen, setActivityOpen] = useState(readActivityVisibility)
   const timeout = useRef<number | undefined>(undefined)
+  const activityToggle = useRef<HTMLButtonElement>(null)
   const notesLauncher = useRef<HTMLButtonElement>(null)
   const terminalLauncher = useRef<HTMLButtonElement>(null)
   const todo = useTodoTasks()
@@ -51,6 +63,15 @@ export function CommandCenter({ hidden, onOpenDsa }: {
 
   useEffect(() => () => window.clearTimeout(timeout.current), [])
   useEffect(() => { activeModelRef.current = activeModel }, [activeModel])
+
+  function changeActivityVisibility(open: boolean) {
+    setActivityOpen(open)
+    try {
+      localStorage.setItem(activityVisibilityKey, String(open))
+    } catch {
+      // The panel choice remains available in the current session.
+    }
+  }
 
   function changePreferences(next: ModelPreferences) {
     if (next.primary !== preferences.primary) setPrimaryOffline(false)
@@ -159,6 +180,18 @@ export function CommandCenter({ hidden, onOpenDsa }: {
         <div className="jr-top-actions">
           <span className="jr-demo"><span aria-hidden="true" />UI preview</span>
           {!hidden && <QuickSummon onSubmit={runCommand} />}
+          <button
+            ref={activityToggle}
+            type="button"
+            className="jr-settings-trigger jr-activity-toggle"
+            aria-controls="jr-activity-panel"
+            aria-expanded={activityOpen}
+            aria-label={activityOpen ? 'Hide Activity panel' : 'Show Activity panel'}
+            title={activityOpen ? 'Hide Activity panel' : 'Show Activity panel'}
+            onClick={() => changeActivityVisibility(!activityOpen)}
+          >
+            <PanelRight aria-hidden="true" /> <span>Activity</span>
+          </button>
           <ModelSettings
             preferences={preferences}
             primaryOffline={primaryOffline}
@@ -169,7 +202,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
         </div>
       </header>
 
-      <div className="jr-layout">
+      <div className="jr-layout" data-activity-open={activityOpen}>
         <section className="jr-stage" aria-label="Voice and text commands">
           {!hidden && <VoiceOrb active={status !== 'idle'} listening={status === 'listening'} onActivate={tryMicrophone} />}
           <div className="jr-command">
@@ -241,8 +274,16 @@ export function CommandCenter({ hidden, onOpenDsa }: {
           onOpenTerminal={() => terminalLauncher.current?.click()}
           onOpenNotes={() => notesLauncher.current?.click()} />
 
-        <aside className="jr-activity" aria-label="Activity">
-          <div className="jr-activity-header"><Activity aria-hidden="true" /><h2>Activity</h2></div>
+        <aside id="jr-activity-panel" className="jr-activity" aria-label="Activity">
+          <div className="jr-activity-header">
+            <Activity aria-hidden="true" /><h2>Activity</h2>
+            <button type="button" className="jr-activity-close" aria-label="Close Activity panel" title="Close Activity panel" onClick={() => {
+              changeActivityVisibility(false)
+              activityToggle.current?.focus()
+            }}>
+              <X aria-hidden="true" />
+            </button>
+          </div>
           <ol className="jr-log" aria-label="Latest commands">
             {activity.map(({ title, Icon, detail }) => (
               <li key={title} className="jr-entry">
