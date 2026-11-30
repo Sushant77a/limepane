@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type Ref } from 'react'
 import { Boxes, SquareTerminal } from 'lucide-react'
 import type { Pin } from '../../../../shared/workspaceTools'
 import { FileFinder } from './FileFinder'
@@ -6,11 +6,15 @@ import { PinnedActions } from './PinnedActions'
 import { QuickNotes } from './QuickNotes'
 import { ScreenshotText } from './ScreenshotText'
 import { TodoList } from './TodoList'
+import type { useTodoTasks } from './useTodoTasks'
 import './workspace.css'
 
-export function WorkspaceTools({ onFocusMode, onOpenDsa }: {
+export function WorkspaceTools({ onFocusMode, onOpenDsa, todo, notesLauncher, terminalLauncher }: {
   onFocusMode: () => void
   onOpenDsa: (launcher: HTMLButtonElement) => void
+  todo: ReturnType<typeof useTodoTasks>
+  notesLauncher: Ref<HTMLButtonElement>
+  terminalLauncher: Ref<HTMLButtonElement>
 }) {
   const [pins, setPins] = useState<Pin[]>([])
   const [loadFailed, setLoadFailed] = useState(false)
@@ -52,12 +56,12 @@ export function WorkspaceTools({ onFocusMode, onOpenDsa }: {
       <div className="jr-desktop-tools jr-workspace-tools" role="group" aria-label="Workspace tools">
         <FileFinder onPinsChange={updatePins} />
         <ScreenshotText />
-        <TodoList />
-        <QuickNotes />
+        <TodoList {...todo} />
+        <QuickNotes launcher={notesLauncher} />
         <button type="button" onClick={(event) => onOpenDsa(event.currentTarget)}>
           <Boxes aria-hidden="true" /> DSA Understander
         </button>
-        <button type="button" onClick={() => void openTerminal()}>
+        <button ref={terminalLauncher} type="button" onClick={() => void openTerminal()}>
           <SquareTerminal aria-hidden="true" /> Terminal workspace
         </button>
         {terminalFailed && <p className="jr-workspace-note" role="status">Couldn’t open the terminal window.</p>}

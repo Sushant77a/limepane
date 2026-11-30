@@ -1,49 +1,18 @@
-import { useEffect, useRef, useState } from 'react'
-import { Music, Music2, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react'
-import type { MediaAction } from '../../../../shared/desktopControls'
+import { useRef } from 'react'
+import { Music, Music2, Volume2, VolumeX } from 'lucide-react'
 import { AppDialog } from '../../components/AppDialog'
-import { useDesktopStatus } from './useDesktopStatus'
+import { PlaybackButtons } from './PlaybackButtons'
+import type { useMediaControls } from './useMediaControls'
 import './media-controls.css'
 
-export function MediaControlsPanel() {
+export function MediaControlsPanel({ status, error, busy, controlsDisabled, volume, apply, changeVolume, clearActionError }:
+  ReturnType<typeof useMediaControls>) {
   const dialog = useRef<HTMLDialogElement>(null)
-  const volumeTimer = useRef<number | undefined>(undefined)
-  const [open, setOpen] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [volumeDraft, setVolumeDraft] = useState<number | null>(null)
-  const [actionError, setActionError] = useState('')
-  const desktop = window.jarvisDesktop
-  const { status, setStatus, error } = useDesktopStatus(open && !busy, desktop?.mediaStatus)
   const player = status?.player
   const audio = status?.audio
-  const volume = volumeDraft ?? audio?.volume ?? 0
-  const controlsDisabled = busy || volumeDraft !== null
-  const playing = player?.playback === 'Playing'
   const trackDetail = player
     ? [player.artist, player.title ? player.name : null].filter(Boolean).join(' · ')
     : 'Start playback in a supported media app.'
-
-  useEffect(() => () => window.clearTimeout(volumeTimer.current), [])
-
-  async function apply(action: MediaAction) {
-    if (!desktop) return
-    setBusy(true)
-    setActionError('')
-    try {
-      setStatus(await desktop.mediaAction(action))
-    } catch {
-      setActionError('Couldn’t apply the media control. Try again.')
-    } finally {
-      setBusy(false)
-      if (action.type === 'volume') setVolumeDraft(null)
-    }
-  }
-
-  function changeVolume(value: number) {
-    setVolumeDraft(value)
-    window.clearTimeout(volumeTimer.current)
-    volumeTimer.current = window.setTimeout(() => void apply({ type: 'volume', value }), 150)
-  }
 
   return (
     <>
@@ -51,16 +20,15 @@ export function MediaControlsPanel() {
         type="button"
         aria-haspopup="dialog"
         onClick={() => {
+          clearActionError()
           dialog.current?.showModal()
-          setActionError('')
-          setOpen(true)
         }}
       >
         <Music aria-hidden="true" /> Media controls
       </button>
-      <AppDialog dialog={dialog} title="Media controls" className="jr-media-dialog" tone="rose" onClose={() => setOpen(false)}>
+      <AppDialog dialog={dialog} title="Media controls" className="jr-media-dialog" tone="rose">
         <div className="jr-media-content">
-          {(actionError || error) && <p role="status">{actionError || error}</p>}
+          {error && <p role="status">{error}</p>}
           {!status && !error && <p role="status">Reading desktop media…</p>}
           {status && (
             <>
@@ -76,19 +44,7 @@ export function MediaControlsPanel() {
                     {trackDetail && <p>{trackDetail}</p>}
                   </div>
                 </div>
-                {player && (
-                  <div className="jr-media-buttons" role="group" aria-label="Playback controls">
-                    <button type="button" aria-label="Previous track" title="Previous track" disabled={controlsDisabled || !player.canPrevious} onClick={() => void apply({ type: 'previous', playerId: player.id })}>
-                      <SkipBack aria-hidden="true" />
-                    </button>
-                    <button type="button" className="jr-media-play" aria-label={playing ? 'Pause' : 'Play'} title={playing ? 'Pause' : 'Play'} disabled={controlsDisabled || !player.canPlayPause} onClick={() => void apply({ type: 'play-pause', playerId: player.id })}>
-                      {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-                    </button>
-                    <button type="button" aria-label="Next track" title="Next track" disabled={controlsDisabled || !player.canNext} onClick={() => void apply({ type: 'next', playerId: player.id })}>
-                      <SkipForward aria-hidden="true" />
-                    </button>
-                  </div>
-                )}
+                {player && <PlaybackButtons className="jr-media-buttons" player={player} disabled={controlsDisabled} onAction={apply} />}
               </section>
               <section className="jr-media-output" aria-label="System audio">
                 {audio ? (

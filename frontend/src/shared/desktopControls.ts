@@ -6,6 +6,10 @@ export const desktopChannels = {
 
 export type Usage = { used: number; total: number }
 
+export function usagePercent(usage: Usage | null) {
+  return usage && usage.total > 0 ? Math.round(usage.used / usage.total * 100) : null
+}
+
 export type PcStatus = {
   cpuPercent: number | null
   memory: Usage

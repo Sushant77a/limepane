@@ -2,29 +2,12 @@ import { useRef, useState, type FormEvent } from 'react'
 import { CalendarDays, ListTodo, Pencil, Plus, Trash2 } from 'lucide-react'
 import { AppDialog } from '../../components/AppDialog'
 import { isDateKey, localDateKey } from './localDate'
+import type { Task, useTodoTasks } from './useTodoTasks'
 import './todo-list.css'
 
-type Task = { id: string; title: string; done: boolean; dueDate: string }
-
-const storageKey = 'jarvis.todo-list'
 const filters = ['All', 'Open', 'Completed'] as const
 const weekday = new Intl.DateTimeFormat(undefined, { weekday: 'long' })
 const shortDate = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
-
-function readTasks(): Task[] {
-  try {
-    const stored: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]')
-    if (!Array.isArray(stored)) return []
-
-    return stored.flatMap((item) => {
-      if (typeof item?.id !== 'string' || typeof item.title !== 'string' || typeof item.done !== 'boolean') return []
-      const { id, title, done, dueDate } = item
-      return [{ id, title, done, dueDate: isDateKey(dueDate) ? dueDate : '' }]
-    })
-  } catch {
-    return []
-  }
-}
 
 function groupByDate(tasks: Task[]) {
   const groups = new Map<string, Task[]>()
@@ -36,15 +19,13 @@ function groupByDate(tasks: Task[]) {
   return [...groups].sort(([left], [right]) => (left || 'undated').localeCompare(right || 'undated'))
 }
 
-export function TodoList() {
+export function TodoList({ tasks, save, saveError, setDone }: ReturnType<typeof useTodoTasks>) {
   const dialog = useRef<HTMLDialogElement>(null)
   const input = useRef<HTMLInputElement>(null)
-  const [tasks, setTasks] = useState(readTasks)
   const [title, setTitle] = useState('')
   const [dueDate, setDueDate] = useState(() => localDateKey(new Date()))
   const [editing, setEditing] = useState<string | null>(null)
   const [filter, setFilter] = useState<(typeof filters)[number]>('All')
-  const [saveError, setSaveError] = useState(false)
   const [today, setToday] = useState(() => localDateKey(new Date()))
   const nextDay = new Date(`${today}T12:00:00`)
   nextDay.setDate(nextDay.getDate() + 1)
@@ -52,18 +33,6 @@ export function TodoList() {
   const remaining = tasks.filter((task) => !task.done).length
   const counts = { All: tasks.length, Open: remaining, Completed: tasks.length - remaining }
   const groups = groupByDate(tasks.filter((task) => filter === 'All' || task.done === (filter === 'Completed')))
-
-  function save(next: Task[]) {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(next))
-    } catch {
-      setSaveError(true)
-      return false
-    }
-    setTasks(next)
-    setSaveError(false)
-    return true
-  }
 
   function resetEditor() {
     setTitle('')
@@ -188,10 +157,7 @@ export function TodoList() {
                       {group.map((task) => (
                         <li key={task.id}>
                           <label className="jr-todo-task">
-                            <input type="checkbox" checked={task.done} onChange={(event) => {
-                              const done = event.target.checked
-                              save(tasks.map((item) => item.id === task.id ? { ...item, done } : item))
-                            }} />
+                            <input type="checkbox" checked={task.done} onChange={(event) => setDone(task.id, event.target.checked)} />
                             <span>{task.title}</span>
                           </label>
                           <button type="button" className="jr-workspace-icon" aria-label={`Edit ${task.title}`} title="Edit task" onClick={() => edit(task)}>

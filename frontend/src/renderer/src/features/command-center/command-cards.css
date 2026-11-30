@@ -1,0 +1,244 @@
+.jr-card-shelf {
+  grid-area: cards;
+  min-width: 0;
+  container-type: inline-size;
+  padding: 0 clamp(16px, 2vw, 36px) clamp(18px, 4dvh, 40px);
+}
+
+.jr-card-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.05fr) minmax(0, .9fr) minmax(0, 1.05fr);
+  gap: clamp(8px, 1vw, 16px);
+}
+
+.jr-card {
+  min-width: 0;
+  min-height: 80px;
+  padding: 7px clamp(8px, .85vw, 14px);
+  border: 1px solid var(--glass-edge);
+  border-radius: 11px;
+  background: linear-gradient(163deg, #e0ebde20, #d9e3e408 78%), #252a2b8c;
+  box-shadow: inset 0 1px 0 #ffffff0d, 0 6px 20px -15px #000;
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+
+.jr-app .jr-card h2 {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.jr-card h2:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.jr-card-message {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.jr-card-tasks {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jr-card-tasks label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  padding: 1px 4px;
+  border-radius: 5px;
+  background: #ffffff06;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.jr-card-tasks label:hover {
+  background: #ffffff12;
+}
+
+.jr-card-tasks label > span,
+.jr-card-track > p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jr-card-tasks input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.jr-card-tasks small {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.jr-card-tasks [data-overdue="true"] {
+  color: #ffba8a;
+}
+
+.jr-card-media {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+}
+
+.jr-card-art {
+  position: relative;
+  display: grid;
+  width: 39px;
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  color: #dbe9c1;
+  border: 1px solid #e2f4b746;
+  border-radius: 7px;
+  background: #1f2823;
+}
+
+.jr-card-art::before {
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #c0d0bd53;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg, #242d26, #9bac76 18%, #313f32 30%, #27372c 57%, #9dba9f 72%, #242d26);
+  content: "";
+}
+
+.jr-card-art svg {
+  position: relative;
+  filter: drop-shadow(0 1px 3px #000);
+}
+
+.jr-card-track > p {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.jr-card-playback,
+.jr-card-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.jr-card-playback {
+  margin-top: 1px;
+}
+
+.jr-app .jr-card-playback button {
+  width: 26px;
+  min-height: 26px;
+  padding: 0;
+  border-color: transparent;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.jr-app .jr-card-playback .jr-media-play {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
+.jr-app .jr-card-playback button svg {
+  width: 13px;
+  height: 13px;
+}
+
+.jr-app .jr-card-playback button:hover:not(:disabled) {
+  border-color: var(--accent-text);
+}
+
+.jr-app .jr-card-playback button:disabled {
+  cursor: default;
+}
+
+.jr-card-tools {
+  justify-content: space-between;
+}
+
+.jr-app .jr-card-tools button {
+  flex: 1;
+  min-width: 0;
+  min-height: 37px;
+  max-width: 46px;
+  padding: 0;
+  background: #ffffff06;
+}
+
+.jr-card-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 1px;
+  font: 400 12px/1.3 var(--mono);
+}
+
+.jr-card-metrics > div,
+.jr-card-metrics dt {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jr-card-metrics dd {
+  margin: 0;
+}
+
+.jr-card-metrics svg {
+  color: var(--muted);
+}
+
+@container (max-width: 630px) {
+  .jr-card-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 330px) {
+  .jr-card-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (pointer: coarse) {
+  .jr-card-tasks label {
+    min-height: 30px;
+  }
+
+  .jr-app .jr-card-playback button,
+  .jr-app .jr-card-tools button {
+    min-height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jr-card-tasks li {
+    animation: jr-card-task-enter 160ms ease-out both;
+  }
+
+  .jr-card-art[data-playing="true"]::before {
+    animation: jr-media-rotation 9s linear infinite;
+  }
+}
+
+@keyframes jr-card-task-enter {
+  from { opacity: 0; transform: translateY(3px); }
+}

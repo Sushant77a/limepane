@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent, type Ref } from 'react'
 import { NotebookPen, Search, Trash2 } from 'lucide-react'
 import { AppDialog } from '../../components/AppDialog'
 import { isDateKey, localDateKey } from './localDate'
@@ -24,7 +24,7 @@ function readNotes(): Note[] {
   }
 }
 
-export function QuickNotes() {
+export function QuickNotes({ launcher }: { launcher: Ref<HTMLButtonElement> }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const editor = useRef<HTMLTextAreaElement>(null)
   const [notes, setNotes] = useState(readNotes)
@@ -98,7 +98,7 @@ export function QuickNotes() {
 
   return (
     <>
-      <button type="button" aria-haspopup="dialog" onClick={openNotes}>
+      <button ref={launcher} type="button" aria-haspopup="dialog" onClick={openNotes}>
         <NotebookPen aria-hidden="true" /> Quick Notes
       </button>
       <AppDialog dialog={dialog} title="Quick Notes" tone="copper" className="jr-notes-dialog">

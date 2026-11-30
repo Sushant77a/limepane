@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Activity, ArrowUp, Atom, FileText, ListChecks, Mic, MicOff, RotateCcw, Sparkles, Square, type LucideIcon } from 'lucide-react'
 import { DesktopTools } from '../desktop/DesktopTools'
+import { useDesktopStatus } from '../desktop/useDesktopStatus'
+import { useMediaControls } from '../desktop/useMediaControls'
 import { FileQuestion } from '../preview/FileQuestion'
 import { QuickSummon } from '../preview/QuickSummon'
 import { ModelSettings } from '../settings/ModelSettings'
 import { modelNames, readModelPreferences, saveModelPreferences, type ModelPreferences, type ModelProvider } from '../settings/modelPreferences'
 import { WeatherClock } from '../weather/WeatherClock'
 import { WorkspaceTools } from '../workspace/WorkspaceTools'
+import { useTodoTasks } from '../workspace/useTodoTasks'
+import { CommandCards } from './CommandCards'
 import { sampleCommands } from './sampleCommands'
 import { VoiceOrb } from './VoiceOrb'
 import { WindowControls } from './WindowControls'
@@ -36,6 +40,11 @@ export function CommandCenter({ hidden, onOpenDsa }: {
   const [preferences, setPreferences] = useState(readModelPreferences)
   const [primaryOffline, setPrimaryOffline] = useState(false)
   const timeout = useRef<number | undefined>(undefined)
+  const notesLauncher = useRef<HTMLButtonElement>(null)
+  const terminalLauncher = useRef<HTMLButtonElement>(null)
+  const todo = useTodoTasks()
+  const pc = useDesktopStatus(!hidden, window.jarvisDesktop?.pcStatus)
+  const media = useMediaControls(!hidden)
   const activeModel = primaryOffline ? preferences.secondary : preferences.primary
   const activeModelRef = useRef(activeModel)
   const modelStatus = primaryOffline ? (activeModel ? 'Secondary active' : 'Unavailable') : 'Ready'
@@ -140,7 +149,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
   }
 
   return (
-    <main className="jr-app" hidden={hidden} data-state={status} aria-label="Jarvis Command Center">
+    <main className="jr-app jr-home-app" hidden={hidden} data-state={status} aria-label="Jarvis Command Center">
       <header className="jr-top">
         <div className="jr-brand">
           <span className="jr-logo"><Atom aria-hidden="true" /></span>
@@ -162,7 +171,7 @@ export function CommandCenter({ hidden, onOpenDsa }: {
 
       <div className="jr-layout">
         <section className="jr-stage" aria-label="Voice and text commands">
-          <VoiceOrb active={status !== 'idle'} listening={status === 'listening'} onActivate={tryMicrophone} />
+          {!hidden && <VoiceOrb active={status !== 'idle'} listening={status === 'listening'} onActivate={tryMicrophone} />}
           <div className="jr-command">
             <div className="jr-greeting">
               <div className="jr-status-strip">
@@ -228,6 +237,10 @@ export function CommandCenter({ hidden, onOpenDsa }: {
           </div>
         </section>
 
+        <CommandCards todo={todo} pc={pc} media={media} onOpenDsa={onOpenDsa}
+          onOpenTerminal={() => terminalLauncher.current?.click()}
+          onOpenNotes={() => notesLauncher.current?.click()} />
+
         <aside className="jr-activity" aria-label="Activity">
           <div className="jr-activity-header"><Activity aria-hidden="true" /><h2>Activity</h2></div>
           <ol className="jr-log" aria-label="Latest commands">
@@ -238,8 +251,9 @@ export function CommandCenter({ hidden, onOpenDsa }: {
               </li>
             ))}
           </ol>
-          <DesktopTools />
-          <WorkspaceTools onFocusMode={startFocusMode} onOpenDsa={onOpenDsa} />
+          <DesktopTools pc={pc} media={media} />
+          <WorkspaceTools onFocusMode={startFocusMode} onOpenDsa={onOpenDsa} todo={todo}
+            notesLauncher={notesLauncher} terminalLauncher={terminalLauncher} />
           <div className="jr-audio"><MicOff aria-hidden="true" />Microphone disconnected</div>
         </aside>
       </div>
