@@ -44,7 +44,7 @@ The API listens locally at `http://127.0.0.1:5189`. Check it with `curl http://1
 
 ## License
 
-You may use, fork, modify, and share Limepane's original project code at no cost for noncommercial purposes. Commercial use requires separate permission. When sharing copies, include the terms or their official URL and any required notices. [PolyForm Noncommercial License 1.0.0](LICENSE.md)
+Anyone may use, fork, and modify Limepane for free, including for commercial purposes. You may share original or modified copies for free if you include the license and copyright notices. Selling copies or distributing them as part of a paid product, bundle, or subscription requires separate permission. [Limepane Software License 1.0](LICENSE.md)
 
 Third-party components retain their upstream licenses. External data services have their own terms.
 
