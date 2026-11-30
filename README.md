@@ -1,6 +1,8 @@
-# Jarvis
+# Jarvis (Preview)
 
 Jarvis is a personal desktop assistant for Linux, built with Electron, React, and TypeScript. Its Command Center brings everyday tools into one app.
+
+Jarvis is currently in preview. Features and setup may change as development continues.
 
 - Organize real shell sessions in saved terminal groups and work across split panes.
 - Manage local tasks, notes, and pinned apps, files, and folders.
