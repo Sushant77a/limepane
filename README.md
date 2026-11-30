@@ -1,7 +1,49 @@
 # Jarvis
 
-Jarvis has an Electron and React [frontend](frontend/README.md) and a .NET 11 [backend](backend/README.md). Each can run independently.
+Jarvis is a personal desktop assistant for Linux, built with Electron, React, and TypeScript. Its Command Center brings everyday tools into one app.
 
-From `frontend/`, run `npm ci` then `npm run dev` to open the desktop Command Center. From `backend/`, run `dotnet run --project Jarvis.Presentation` to start the API on `http://127.0.0.1:5189`. The Command Center currently runs its demo actions in React.
+- Organize real shell sessions in saved terminal groups and work across split panes.
+- Manage local tasks, notes, and pinned apps, files, and folders.
+- Search for files, extract text from screenshots, and step through interactive DSA lessons.
+- Check system usage, control media, and follow Formula 1 and cricket from the dashboard.
+- Send typed prompts through a configured OpenCode CLI.
 
-The earlier browser draft is under `frontend/prototype/local-web/`.
+The separate ASP.NET Core backend provides a SQLite-backed to-do API. The desktop app can run on its own. [Desktop guide](frontend/README.md) · [API guide](backend/README.md)
+
+## Install and run on Linux
+
+Install Git and Node.js 22.12 or later with npm. Clone the repository and install the desktop dependencies.
+
+```sh
+git clone https://github.com/Sushant77a/jarvis.git
+cd jarvis/frontend
+npm ci
+```
+
+Use `npm run dev` to open the development app. These commands build and launch the standalone Linux bundle.
+
+```sh
+npm run package:linux
+./release/Jarvis-linux-$(node -p 'process.arch')/jarvis
+```
+
+Keep the entire bundle directory together when you move it. For typed AI chat, install and configure OpenCode, then select **OpenCode CLI** in Jarvis Settings.
+
+## Run the optional API
+
+Install the .NET 11 SDK. From the repository root, run:
+
+```sh
+cd backend
+dotnet run --project Jarvis.Presentation
+```
+
+The API listens locally at `http://127.0.0.1:5189`. Check it with `curl http://127.0.0.1:5189/health/live`.
+
+## License
+
+You may use, fork, modify, and share the Jarvis project code at no cost for noncommercial purposes. Commercial use requires separate permission. When sharing copies, include the terms or their official URL and any required notices. [PolyForm Noncommercial License 1.0.0](LICENSE.md)
+
+## Contact
+
+For questions about Jarvis or its license, email Sushant at [sushant.77a@gmail.com](mailto:sushant.77a@gmail.com).
