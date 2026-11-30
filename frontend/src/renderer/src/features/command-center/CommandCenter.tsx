@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
-import { Activity, ArrowUp, Atom, FileText, ListChecks, Mic, MicOff, PanelRight, RotateCcw, Sparkles, Square, X, type LucideIcon } from 'lucide-react'
+import { Activity, ArrowUp, Atom, FileText, History, ListChecks, Mic, MicOff, PanelRight, RotateCcw, SlidersHorizontal, Sparkles, Square, X, type LucideIcon } from 'lucide-react'
 import { maxOpenCodePromptLength, type OpenCodeReply } from '../../../../shared/openCode'
 import { DesktopTools } from '../desktop/DesktopTools'
 import { useDesktopStatus } from '../desktop/useDesktopStatus'
@@ -12,6 +12,7 @@ import { WeatherClock } from '../weather/WeatherClock'
 import { WorkspaceTools } from '../workspace/WorkspaceTools'
 import { useTodoTasks } from '../workspace/useTodoTasks'
 import { CommandCards } from './CommandCards'
+import { ActivityGroup } from './ActivityGroup'
 import { sampleCommands } from './sampleCommands'
 import { VoiceOrb } from './VoiceOrb'
 import { WindowControls } from './WindowControls'
@@ -367,15 +368,19 @@ export function CommandCenter({ hidden, onOpenDsa }: {
               <X aria-hidden="true" />
             </button>
           </div>
-          <ol className="jr-log" aria-label="Latest commands">
-            {activity.map(({ title, Icon, detail }) => (
-              <li key={title} className="jr-entry">
-                <span className="jr-entry-mark"><Icon aria-hidden="true" /></span>
-                <div><strong>{title}</strong><small>{detail ?? 'Simulated'}</small></div>
-              </li>
-            ))}
-          </ol>
-          <DesktopTools pc={pc} media={media} />
+          <ActivityGroup title="Recent activity" icon={History} tone="lime">
+            <ol className="jr-log" aria-label="Latest commands">
+              {activity.map(({ title, Icon, detail }) => (
+                <li key={title} className="jr-entry">
+                  <span className="jr-entry-mark"><Icon aria-hidden="true" /></span>
+                  <div><strong>{title}</strong><small>{detail ?? 'Simulated'}</small></div>
+                </li>
+              ))}
+            </ol>
+          </ActivityGroup>
+          <ActivityGroup title="System & media" icon={SlidersHorizontal} tone="sky">
+            <DesktopTools pc={pc} media={media} />
+          </ActivityGroup>
           <WorkspaceTools onFocusMode={startFocusMode} onOpenDsa={onOpenDsa} todo={todo}
             notesLauncher={notesLauncher} terminalLauncher={terminalLauncher} />
           <div className="jr-audio"><MicOff aria-hidden="true" />Microphone disconnected</div>

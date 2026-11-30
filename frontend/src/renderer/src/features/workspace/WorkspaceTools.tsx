@@ -1,6 +1,7 @@
 import { useEffect, useState, type Ref } from 'react'
-import { Boxes, SquareTerminal } from 'lucide-react'
+import { Boxes, LayoutGrid, SquareTerminal } from 'lucide-react'
 import type { Pin } from '../../../../shared/workspaceTools'
+import { ActivityGroup } from '../command-center/ActivityGroup'
 import { FileFinder } from './FileFinder'
 import { PinnedActions } from './PinnedActions'
 import { QuickNotes } from './QuickNotes'
@@ -53,19 +54,21 @@ export function WorkspaceTools({ onFocusMode, onOpenDsa, todo, notesLauncher, te
 
   return (
     <>
-      <div className="jr-desktop-tools jr-workspace-tools" role="group" aria-label="Workspace tools">
-        <FileFinder onPinsChange={updatePins} />
-        <ScreenshotText />
-        <TodoList {...todo} />
-        <QuickNotes launcher={notesLauncher} />
-        <button type="button" onClick={(event) => onOpenDsa(event.currentTarget)}>
-          <Boxes aria-hidden="true" /> DSA Understander
-        </button>
-        <button ref={terminalLauncher} type="button" onClick={() => void openTerminal()}>
-          <SquareTerminal aria-hidden="true" /> Terminal workspace
-        </button>
-        {terminalFailed && <p className="jr-workspace-note" role="status">Couldn’t open the terminal window.</p>}
-      </div>
+      <ActivityGroup title="Workspace" icon={LayoutGrid} tone="violet">
+        <div className="jr-desktop-tools jr-workspace-tools" role="group" aria-label="Workspace tools">
+          <FileFinder onPinsChange={updatePins} />
+          <ScreenshotText />
+          <TodoList {...todo} />
+          <QuickNotes launcher={notesLauncher} />
+          <button type="button" onClick={(event) => onOpenDsa(event.currentTarget)}>
+            <Boxes aria-hidden="true" /> DSA Understander
+          </button>
+          <button ref={terminalLauncher} type="button" onClick={() => void openTerminal()}>
+            <SquareTerminal aria-hidden="true" /> Terminal workspace
+          </button>
+          {terminalFailed && <p className="jr-workspace-note" role="status">Couldn’t open the terminal window.</p>}
+        </div>
+      </ActivityGroup>
       <PinnedActions pins={pins} onChange={updatePins} onFocusMode={onFocusMode} />
       {loadFailed && <p className="jr-workspace-note" role="status">Couldn’t load saved pins.</p>}
     </>

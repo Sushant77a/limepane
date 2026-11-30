@@ -27,6 +27,8 @@ OpenCode runs in the desktop app’s main process. Its model provider receives t
 
 ## Activity tools
 
+The Activity sidebar groups recent actions, system and media controls, workspace tools, and pinned actions.
+
 Open **PC status** or **Media controls** in the Activity panel for live Linux desktop tools. PC status shows CPU, memory, home filesystem space, and battery when available. Media controls use WirePlumber (`wpctl`) for the default output and the session bus (`busctl`) for playback in apps that expose MPRIS.
 
 Use **Find files** to search visible file and folder names in your home directory or a folder you choose. Open a result, show it in the file manager, or pin it. **Pinned actions** are saved in the Jarvis app profile. Pin a file, folder, installed app, or the existing focus-mode preview.

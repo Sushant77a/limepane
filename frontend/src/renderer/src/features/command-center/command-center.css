@@ -204,6 +204,32 @@
 .jr-activity-header { display:flex; align-items:center; gap:9px; padding-bottom:14px; border-bottom:1px solid var(--line); }
 .jr-activity-header svg { color:var(--orb-text); }
 .jr-activity-header h2 { font-size:clamp(16px, 1.2vw, 24px); font-weight:600; line-height:1.2; }
+.jr-activity-group {
+  --group-accent:#d5eb8e;
+  margin-top:10px;
+  padding:8px;
+  border:1px solid color-mix(in srgb, var(--group-accent) 19%, #ffffff14);
+  border-radius:10px;
+  background:linear-gradient(145deg, color-mix(in srgb, var(--group-accent) 7%, transparent), transparent 75%), #12161757;
+}
+.jr-activity-group[data-accent="sky"] { --group-accent:#8dd9f0; }
+.jr-activity-group[data-accent="violet"] { --group-accent:#c4adfb; }
+.jr-activity-group > h3 { display:flex; align-items:center; gap:7px; margin:0; color:var(--group-accent); font-size:13px; font-weight:600; }
+.jr-activity-group > h3 > span {
+  display:grid; place-items:center; width:24px; height:24px;
+  border-radius:6px; background:color-mix(in srgb, var(--group-accent) 15%, transparent);
+}
+.jr-app .jr-activity-group > h3 svg { width:14px; height:14px; }
+.jr-activity-group .jr-desktop-tools { margin-top:7px; gap:5px; }
+.jr-app .jr-activity-group .jr-desktop-tools > button { min-height:31px; border-color:#ffffff17; }
+.jr-app .jr-activity-group .jr-desktop-tools > button:hover {
+  border-color:color-mix(in srgb, var(--group-accent) 54%, transparent);
+  background:color-mix(in srgb, var(--group-accent) 12%, transparent);
+}
+.jr-app .jr-activity-group .jr-desktop-tools > button > svg,
+.jr-activity-group .jr-entry-mark { color:var(--group-accent); }
+.jr-activity-group .jr-entry { padding:7px 2px; border-bottom-color:#ffffff18; }
+.jr-activity-group .jr-entry:last-child { border:0; padding-bottom:2px; }
 .jr-app .jr-activity-close {
   width:30px; min-height:28px; margin-inline-start:auto; padding:0;
   color:var(--muted); background:transparent; border-color:transparent;
