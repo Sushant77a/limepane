@@ -4,6 +4,7 @@ import { weatherAttributionUrl } from '../shared/weather'
 import { cricApiSignupUrl, cricApiTermsUrl, jolpicaTermsUrl } from '../shared/sports'
 import { windowControlChannel } from '../shared/windowControls'
 import { registerDesktopControls } from './desktop/registerDesktopControls'
+import { registerFocusTimer } from './desktop/registerFocusTimer'
 import { registerOpenCode } from './desktop/registerOpenCode'
 import { registerSports } from './desktop/registerSports'
 import { registerTerminalWorkspace } from './desktop/registerTerminalWorkspace'
@@ -96,6 +97,7 @@ function openTerminalWindow() {
 
 void app.whenReady().then(() => {
   registerDesktopControls()
+  registerFocusTimer(() => commandCenter)
   registerOpenCode((window) => window === commandCenter)
   registerSports((window) => window === commandCenter)
   registerTerminalWorkspace({ openWindow: openTerminalWindow, ownsWindow: (window) => window === terminalWindow })

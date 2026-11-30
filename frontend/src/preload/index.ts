@@ -1,5 +1,6 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import { desktopChannels, type DesktopControls } from '../shared/desktopControls'
+import { focusTimerChannels, type FocusTimerApi, type FocusTimerState } from '../shared/focusTimer'
 import { openCodeChannels, type OpenCodeApi } from '../shared/openCode'
 import { sportsChannels, type SportsApi } from '../shared/sports'
 import { terminalChannels, type TerminalEvent, type TerminalWorkspaceApi } from '../shared/terminalWorkspace'
@@ -17,6 +18,17 @@ const desktop: DesktopControls = {
 }
 
 contextBridge.exposeInMainWorld('jarvisDesktop', desktop)
+
+const focusTimer: FocusTimerApi = {
+  read: () => ipcRenderer.invoke(focusTimerChannels.read),
+  apply: (action) => ipcRenderer.invoke(focusTimerChannels.apply, action),
+  subscribe: (listener) => {
+    const receive = (_event: Electron.IpcRendererEvent, state: FocusTimerState) => listener(state)
+    ipcRenderer.on(focusTimerChannels.changed, receive)
+    return () => { ipcRenderer.off(focusTimerChannels.changed, receive) }
+  },
+}
+contextBridge.exposeInMainWorld('jarvisFocusTimer', focusTimer)
 
 const openCode: OpenCodeApi = {
   ask: (prompt) => ipcRenderer.invoke(openCodeChannels.ask, prompt),
