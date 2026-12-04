@@ -1,4 +1,4 @@
-# Limepane (Preview)
+# Limepane
 
 Limepane is a personal desktop assistant for Linux, built with Electron, React, and TypeScript. Its Command Center brings everyday tools into one app.
 
@@ -17,7 +17,7 @@ The separate ASP.NET Core backend provides a SQLite-backed to-do API. The deskto
 Install Git and Node.js 22.12 or later with npm. Clone the repository and install the desktop dependencies.
 
 ```sh
-git clone https://github.com/Sushant77a/jarvis.git limepane
+git clone https://github.com/Sushant77a/limepane.git limepane
 cd limepane/frontend
 npm ci
 ```
